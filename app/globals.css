@@ -1,26 +1,1147 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: "FraudesPricedown";
+  src: url("/fonts/pricedown-bl.otf") format("opentype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "RiotGames";
+  src: url("/fonts/riot-games.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: dark;
+  --fraudes-black: #000000;
+  --fraudes-gold: #d6af3e;
+  --fraudes-white: #ffffff;
+  --page-gutter: clamp(14px, 2.8vw, 42px);
+  --rail-height: clamp(38px, 6vh, 58px);
+  --background: var(--fraudes-black);
+  --foreground: var(--fraudes-white);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-fraudes-gold: var(--fraudes-gold);
+  --font-sans: var(--font-manrope);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+  background: var(--fraudes-black);
+  color: var(--fraudes-white);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-manrope), Arial, sans-serif;
+}
+
+button,
+select,
+input {
+  font: inherit;
+}
+
+.waiting-screen {
+  position: fixed;
+  z-index: 0;
+  inset: 0;
+  display: grid;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  min-height: 100svh;
+  grid-template-rows: var(--rail-height) minmax(0, 1fr) var(--rail-height);
+  gap: clamp(12px, 2.4vh, 22px);
+  overflow: hidden;
+  isolation: isolate;
+  padding: var(--page-gutter);
+  background: var(--fraudes-black);
+}
+
+.waiting-sequence {
+  position: fixed;
+  z-index: 0;
+  inset: 0;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--fraudes-black);
+}
+
+.waiting-sequence__layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--fraudes-black);
+}
+
+.waiting-sequence__layer--entering {
+  opacity: 0;
+  animation: waiting-sequence-enter var(--waiting-fade-in) ease-in-out both;
+}
+
+.waiting-sequence__curtain {
+  position: absolute;
+  z-index: 20;
+  inset: 0;
+  background: #000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--waiting-fade-out, 1.2s) ease-in-out;
+}
+
+.waiting-sequence[data-phase="fade-out"] .waiting-sequence__curtain,
+.waiting-sequence[data-phase="black"] .waiting-sequence__curtain {
+  opacity: 1;
+}
+
+.waiting-sequence[data-phase="fade-in"] .waiting-sequence__curtain {
+  opacity: 0;
+  transition-duration: var(--waiting-fade-in, 1.2s);
+}
+
+.waiting-chronometer {
+  display: block;
+  margin: 0;
+  color: inherit;
+  text-align: center;
+  pointer-events: none;
+}
+
+.waiting-chronometer__parts {
+  display: block;
+  font-family: var(--waiting-counter-font, var(--font-manrope)), Arial, sans-serif;
+  font-size: clamp(0.82rem, 1.65vw, 1.3rem);
+  letter-spacing: 0.09em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.waiting-screen::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 49%, rgb(214 175 62 / 7%), transparent 42%),
+    radial-gradient(ellipse at 50% 50%, rgb(214 175 62 / 3%), transparent 68%);
+  content: "";
+  opacity: 0;
+  animation: background-arrive 1.8s ease-out 0.1s forwards;
+  pointer-events: none;
+}
+
+.waiting-rail {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(-8px);
+  animation: rail-arrive 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+}
+
+.waiting-rail--top {
+  animation-delay: 0.5s;
+}
+
+.waiting-rail--bottom {
+  transform: translateY(8px);
+  animation-delay: 0.72s;
+}
+
+.city-marquee,
+.city-marquee__window {
+  width: 100%;
+  height: 100%;
+}
+
+.city-marquee__window {
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+}
+
+.city-marquee__track {
+  display: flex;
+  width: max-content;
+  height: 100%;
+  animation: cities-left 42s linear 1.8s infinite;
+  will-change: transform;
+}
+
+.city-marquee--right .city-marquee__track {
+  animation-name: cities-right;
+  animation-delay: 2s;
+  animation-duration: 48s;
+}
+
+.city-marquee__sequence {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(clamp(132px, 12vw, 190px), 1fr));
+  flex: 0 0 auto;
+  width: max-content;
+  min-width: 100vw;
+  align-items: center;
+  gap: clamp(22px, 2.4vw, 38px);
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.city-marquee__city {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(7px, 0.9vw, 12px);
+  color: var(--fraudes-gold);
+  font-family: var(--font-manrope), Arial, sans-serif;
+  font-size: clamp(0.65rem, 0.82vw, 0.82rem);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.city-marquee__star {
+  color: rgb(214 175 62 / 70%);
+  font-size: 0.58em;
+  line-height: 1;
+}
+
+.waiting-center {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  min-height: 0;
+  place-items: center;
+}
+
+.waiting-particles {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  overflow: hidden;
+  opacity: 0;
+  animation: particles-arrive 1.2s ease-out 1.15s forwards;
+  pointer-events: none;
+}
+
+.waiting-particles canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.waiting-streaks {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.waiting-light-streak {
+  position: absolute;
+  display: block;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgb(214 175 62 / 55%) 30%,
+    rgb(255 255 255 / 96%) 50%,
+    rgb(214 175 62 / 62%) 68%,
+    transparent
+  );
+  box-shadow: 0 0 4px rgb(214 175 62 / 66%), 0 0 13px rgb(214 175 62 / 23%);
+  filter: blur(0.35px);
+  transform-origin: center;
+  animation: light-streak-pass var(--streak-duration) cubic-bezier(0.18, 0.62, 0.28, 1) both;
+  will-change: transform, opacity;
+}
+
+.waiting-light-streak::before {
+  position: absolute;
+  inset: -3px 0;
+  border-radius: inherit;
+  background: linear-gradient(90deg, transparent, rgb(214 175 62 / 42%), transparent);
+  content: "";
+  filter: blur(4px);
+}
+
+.waiting-lockup {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(9px, 1.7vh, 18px);
+  margin-top: -1vh;
+  text-align: center;
+}
+
+.waiting-emblem {
+  position: relative;
+  display: grid;
+  width: clamp(210px, 32vw, 430px);
+  aspect-ratio: 1;
+  place-items: center;
+  opacity: 0;
+  transform: scale(0.965);
+  animation: emblem-arrive 1.35s cubic-bezier(0.18, 0.72, 0.22, 1) 1.45s forwards;
+}
+
+.waiting-emblem > .waiting-chronometer {
+  position: absolute;
+  top: calc(100% - 30px);
+  left: 50%;
+  z-index: 2;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+.waiting-emblem > .waiting-chronometer .waiting-chronometer__parts {
+  font-size: 24px;
+  line-height: 1;
+  letter-spacing: 0.075em;
+}
+
+.waiting-emblem::before {
+  position: absolute;
+  z-index: -1;
+  width: 142%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(214 175 62 / 9%) 0%, rgb(214 175 62 / 4%) 38%, transparent 72%);
+  content: "";
+  filter: blur(28px);
+  animation: emblem-glow 5s ease-in-out 2s infinite alternate;
+  pointer-events: none;
+}
+
+.waiting-emblem__logo {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 32px rgb(214 175 62 / 12%));
+}
+
+.waiting-title {
+  max-width: min(90vw, 760px);
+  margin: 0;
+  color: var(--fraudes-white);
+  font-family: var(--font-manrope), Arial, sans-serif;
+  font-size: clamp(0.88rem, 1.4vw, 1.16rem);
+  font-weight: 500;
+  letter-spacing: clamp(0.08em, 0.26vw, 0.16em);
+  line-height: 1.45;
+  opacity: 0;
+  transform: translateY(7px);
+  animation: title-arrive 0.95s ease-out 2.4s forwards;
+}
+
+.waiting-ambience {
+  display: none;
+}
+
+/* FRAUNIDA collection screen: all styling stays scoped to this independent scene. */
+.fraunida-screen {
+  --fraunida-pink: #ff6f9c;
+  --fraunida-orange: #ffad63;
+  --fraunida-violet: #9858bb;
+  --fraunida-blue: #70c4e7;
+  --fraunida-sun-size: clamp(180px, 26vw, 350px);
+  position: relative;
+  display: grid;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  min-height: 100svh;
+  overflow: hidden;
+  place-items: center;
+  isolation: isolate;
+  background: #100d20;
+  color: #fff7f2;
+  font-family: "FraudesPricedown", Impact, sans-serif;
+}
+
+.fraunida-sky,
+.fraunida-grain,
+.fraunida-vignette {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.fraunida-sky {
+  background:
+    radial-gradient(ellipse at 50% 49%, rgb(255 179 143 / 23%), transparent 37%),
+    linear-gradient(180deg, #17132d 0%, #382044 34%, #a34a73 59%, #f28a6b 74%, #3b234c 75%, #10172b 100%);
+  animation: fraunida-sky-arrive 2.4s ease-out both;
+}
+
+.fraunida-sky__haze {
+  position: absolute;
+  inset: 24% -15% 23%;
+  background: linear-gradient(90deg, transparent, rgb(255 154 131 / 24%), rgb(255 217 169 / 36%), rgb(255 130 158 / 20%), transparent);
+  filter: blur(40px);
+  opacity: 0.8;
+}
+
+.fraunida-sun {
+  position: absolute;
+  top: 19%;
+  left: 50%;
+  width: var(--fraunida-sun-size);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #ffe2ae 0%, #ffad86 44%, #f47fa5 100%);
+  box-shadow: 0 0 70px rgb(255 150 151 / 31%), 0 0 190px rgb(242 117 168 / 27%);
+  opacity: 0.68;
+  transform: translateX(-50%);
+}
+
+.fraunida-city {
+  position: absolute;
+  inset: 0;
+  background-repeat: repeat-x;
+  background-position: bottom;
+}
+
+.fraunida-city-track {
+  position: absolute;
+  bottom: 25%;
+  left: 0;
+  display: flex;
+  width: 200%;
+  animation: fraunida-city-drift 84s linear infinite;
+  will-change: transform;
+}
+
+.fraunida-city-track--far { height: 29%; }
+.fraunida-city-track--near { height: 18%; bottom: 25%; animation-duration: 48s; }
+.fraunida-city-track--far .fraunida-city,
+.fraunida-city-track--near .fraunida-city { position: relative; flex: 0 0 50%; width: 50%; height: 100%; }
+
+.fraunida-city--far {
+  opacity: 0.72;
+  background-image: linear-gradient(90deg, transparent 0 3%, #27203b 3% 6%, transparent 6% 8%, #30223d 8% 10%, transparent 10% 12%, #35223d 12% 18%, transparent 18% 20%, #28213b 20% 24%, transparent 24% 26%, #35243e 26% 31%, transparent 31% 33%, #28203a 33% 37%, transparent 37% 40%, #38243d 40% 45%, transparent 45% 48%, #29203a 48% 53%, transparent 53% 56%, #35243e 56% 61%, transparent 61% 64%, #28203a 64% 69%, transparent 69% 71%, #34233e 71% 76%, transparent 76% 79%, #2a203b 79% 83%, transparent 83% 86%, #38243e 86% 92%, transparent 92% 94%, #29203a 94% 98%, transparent 98%);
+  clip-path: polygon(0 66%, 3% 66%, 3% 25%, 7% 25%, 7% 69%, 10% 69%, 10% 12%, 15% 12%, 15% 63%, 19% 63%, 19% 31%, 23% 31%, 23% 66%, 28% 66%, 28% 18%, 32% 18%, 32% 68%, 36% 68%, 36% 39%, 41% 39%, 41% 61%, 45% 61%, 45% 20%, 50% 20%, 50% 65%, 54% 65%, 54% 30%, 59% 30%, 59% 70%, 63% 70%, 63% 20%, 68% 20%, 68% 63%, 73% 63%, 73% 37%, 77% 37%, 77% 70%, 82% 70%, 82% 18%, 87% 18%, 87% 64%, 91% 64%, 91% 27%, 96% 27%, 96% 66%, 100% 66%, 100% 100%, 0 100%);
+}
+
+.fraunida-city--near {
+  opacity: 0.86;
+  background: repeating-linear-gradient(90deg, transparent 0 3.5%, #171a2c 3.5% 7%, transparent 7% 9%, #171a2c 9% 15%);
+  clip-path: polygon(0 65%, 5% 65%, 5% 24%, 10% 24%, 10% 65%, 15% 65%, 15% 8%, 20% 8%, 20% 54%, 26% 54%, 26% 28%, 31% 28%, 31% 68%, 36% 68%, 36% 12%, 42% 12%, 42% 55%, 47% 55%, 47% 20%, 53% 20%, 53% 62%, 58% 62%, 58% 6%, 64% 6%, 64% 55%, 70% 55%, 70% 18%, 75% 18%, 75% 68%, 80% 68%, 80% 21%, 86% 21%, 86% 59%, 91% 59%, 91% 12%, 96% 12%, 96% 65%, 100% 65%, 100% 100%, 0 100%);
+}
+
+.fraunida-water {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 25%;
+  background:
+    linear-gradient(180deg, rgb(229 122 150 / 42%), transparent 9%),
+    repeating-linear-gradient(180deg, transparent 0 9px, rgb(255 185 157 / 12%) 10px 11px, transparent 12px 23px),
+    linear-gradient(180deg, #352140, #101627 74%);
+  opacity: 0.85;
+  mask-image: linear-gradient(180deg, #000 0%, transparent 95%);
+}
+
+.fraunida-grid {
+  position: absolute;
+  right: -45%;
+  bottom: -34%;
+  left: -45%;
+  height: 49%;
+  border-top: 1px solid rgb(255 177 169 / 47%);
+  background-image: linear-gradient(rgb(255 123 168 / 26%) 1px, transparent 1px), linear-gradient(90deg, rgb(255 123 168 / 28%) 1px, transparent 1px);
+  background-size: 100% 26px, 72px 100%;
+  mask-image: linear-gradient(180deg, transparent, #000 27%, #000 85%, transparent);
+  transform: perspective(190px) rotateX(58deg);
+  transform-origin: top center;
+  opacity: 0.7;
+}
+
+.fraunida-palm {
+  position: absolute;
+  bottom: 17%;
+  width: clamp(145px, 21vw, 290px);
+  opacity: 0.8;
+  filter: drop-shadow(0 0 14px rgb(255 91 144 / 17%));
+}
+
+.fraunida-palm svg { width: 100%; height: auto; overflow: visible; }
+.fraunida-palm path { fill: #17172a; stroke: #17172a; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+.fraunida-palm--left { left: -3%; transform: rotate(-7deg); }
+.fraunida-palm--right { right: -3%; transform: scaleX(-1) rotate(-7deg); }
+
+.fraunida-grain {
+  z-index: 1;
+  opacity: 0.13;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.32'/%3E%3C/svg%3E");
+  mix-blend-mode: soft-light;
+}
+
+.fraunida-vignette {
+  z-index: 1;
+  background: radial-gradient(ellipse at center, transparent 25%, rgb(7 8 19 / 31%) 75%, rgb(5 6 16 / 79%) 130%);
+}
+
+.fraunida-topline,
+.fraunida-bottomline {
+  position: absolute;
+  z-index: 2;
+  right: clamp(20px, 4vw, 58px);
+  left: clamp(20px, 4vw, 58px);
+  display: flex;
+  justify-content: space-between;
+  color: rgb(255 239 231 / 69%);
+  font-family: "FraudesPricedown", Impact, sans-serif;
+  font-size: clamp(0.55rem, 0.78vw, 0.72rem);
+  font-weight: 600;
+  letter-spacing: 0.18em;
+}
+
+.fraunida-topline { top: clamp(22px, 4vh, 42px); }
+.fraunida-bottomline { bottom: clamp(22px, 4vh, 42px); color: rgb(255 239 231 / 50%); }
+
+.fraunida-lockup {
+  position: absolute;
+  top: 19%;
+  left: 50%;
+  z-index: 2;
+  display: flex;
+  width: min(94vw, 620px);
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(7px, 1.05vh, 12px);
+  transform: translateX(-50%);
+  text-align: center;
+  animation: fraunida-lockup-arrive 1.5s cubic-bezier(0.18, 0.72, 0.22, 1) 0.25s both;
+}
+
+.fraunida-logo-wrap {
+  position: relative;
+  width: var(--fraunida-sun-size);
+  aspect-ratio: 1;
+}
+
+.fraunida-logo-wrap::after {
+  position: absolute;
+  z-index: -1;
+  inset: 15%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(255 104 154 / 30%), rgb(255 174 106 / 12%) 42%, transparent 72%);
+  content: "";
+  filter: blur(30px);
+  animation: fraunida-logo-glow 5s ease-in-out infinite alternate;
+}
+
+.fraunida-logo { width: 100%; height: 100%; object-fit: contain; }
+.fraunida-logo-wrap .fraunida-logo {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 68%;
+  height: 68%;
+  filter: drop-shadow(0 0 18px rgb(255 112 157 / 36%)) drop-shadow(0 10px 36px rgb(255 153 113 / 22%));
+  transform: translate(-50%, -50%);
+}
+
+.fraunida-title {
+  max-width: 94vw;
+  margin: 0;
+  color: #fff3e8;
+  font-size: clamp(1.4rem, 4.1vw, 3.25rem);
+  font-weight: 400;
+  letter-spacing: 0.045em;
+  line-height: 1.05;
+  text-shadow: 0 2px 0 rgb(96 35 83 / 74%), 0 0 16px rgb(255 135 153 / 58%), 0 0 42px rgb(255 119 146 / 25%);
+}
+
+.fraunida-lockup .waiting-chronometer {
+  color: #fff3e8;
+  text-shadow: 0 0 14px rgb(255 135 153 / 48%);
+}
+
+.fraunida-lockup .waiting-chronometer__parts {
+  font-size: clamp(0.95rem, 1.8vw, 1.35rem);
+}
+
+/* VALORANT Champions — wallpaper and central lockup. */
+.valorant-screen {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  isolation: isolate;
+  background: #050606;
+  color: #f3e7c7;
+}
+
+.valorant-wallpaper {
+  z-index: 0;
+  object-fit: cover;
+  object-position: center;
+}
+
+.valorant-sweep-canvas {
+  position: absolute !important;
+  z-index: 1;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+  pointer-events: none;
+  /* The shader fills the viewport. Screen makes its black pixels neutral so
+     the untouched wallpaper remains the backdrop at every frame. */
+  mix-blend-mode: screen;
+}
+
+.valorant-lockup {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  left: 50%;
+  display: flex;
+  width: min(90vw, 600px);
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(10px, 1.7vh, 20px);
+  transform: translate(-50%, -50%);
+  color: #f5e7c2;
+  font-family: "RiotGames", var(--font-manrope), Arial, sans-serif;
+  text-align: center;
+  pointer-events: none;
+}
+
+.valorant-logo {
+  display: block;
+  width: clamp(190px, 25vw, 370px);
+  height: auto;
+  max-height: min(47vh, 480px);
+  object-fit: contain;
+  filter: drop-shadow(0 0 12px rgb(214 175 62 / 26%)) drop-shadow(0 8px 34px rgb(214 175 62 / 15%));
+}
+
+.valorant-lockup .waiting-chronometer {
+  color: #f5e7c2;
+  text-shadow: 0 0 14px rgb(214 175 62 / 34%);
+}
+
+.valorant-lockup .waiting-chronometer__parts {
+  font-size: clamp(0.92rem, 1.8vw, 1.34rem);
+  letter-spacing: 0.075em;
+}
+
+.valorant-tagline-slot {
+  min-height: 1.6em;
+  color: #e8d6a8;
+  font-size: clamp(0.85rem, 1.4vw, 1.05rem);
+  letter-spacing: 0.14em;
+  text-transform: none;
+  text-shadow: 0 0 12px rgb(214 175 62 / 28%);
+}
+
+/* League of Legends — small Runeterran ritual sanctuary, rendered in Three.js. */
+.runeterra-screen {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  isolation: isolate;
+  background: #07182e;
+  color: #dcebff;
+}
+
+.runeterra-scene,
+.runeterra-scene > div {
+  position: absolute !important;
+  inset: 0;
+  z-index: 1;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.runeterra-scene canvas {
+  display: block;
+}
+
+.runeterra-backdrop {
+  z-index: 0;
+  object-fit: cover;
+  object-position: center;
+}
+
+.runeterra-screen__vignette {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% 42%, transparent 32%, rgb(3 9 20 / 30%) 76%, rgb(3 9 20 / 55%) 100%);
+}
+
+.runeterra-lockup {
+  position: absolute;
+  z-index: 3;
+  top: 45%;
+  left: 50%;
+  display: flex;
+  width: min(90vw, 560px);
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(9px, 1.6vh, 17px);
+  transform: translate(-50%, -50%);
+  color: #e7d8ab;
+  font-family: "RiotGames", var(--font-manrope), Arial, sans-serif;
+  text-align: center;
+  pointer-events: none;
+}
+
+.runeterra-lockup__halo {
+  position: absolute;
+  z-index: -1;
+  top: 23%;
+  left: 50%;
+  width: min(62vw, 430px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(40 123 255 / 18%) 0%, rgb(40 123 255 / 8%) 38%, transparent 72%);
+  filter: blur(20px);
+  transform: translate(-50%, -50%);
+}
+
+.runeterra-logo {
+  display: block;
+  width: clamp(190px, 21vw, 310px);
+  height: auto;
+  max-height: min(42vh, 410px);
+  object-fit: contain;
+  transform: translateY(40px);
+  filter: drop-shadow(0 0 14px rgb(40 123 255 / 19%)) drop-shadow(0 8px 26px rgb(3 10 20 / 54%));
+}
+
+.runeterra-lockup .waiting-chronometer {
+  color: #e7d8ab;
+  text-shadow: 0 0 13px rgb(40 123 255 / 22%);
+}
+
+.runeterra-lockup__copy {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: clamp(15px, 2vh, 23px);
+  padding: 6px 26px 8px;
+  isolation: isolate;
+  transform: translateY(-30px);
+}
+
+.runeterra-lockup .waiting-chronometer__parts {
+  font-size: clamp(0.98rem, 1.8vw, 1.3rem);
+  letter-spacing: 0.075em;
+  text-shadow: 0 2px 8px #06101f, 0 0 16px rgb(40 123 255 / 28%);
+}
+
+.runeterra-tagline {
+  min-height: 1.6em;
+  margin: 0;
+  color: #dcebff;
+  font: inherit;
+  font-size: clamp(0.92rem, 1.4vw, 1.08rem);
+  font-weight: 400;
+  letter-spacing: 0.11em;
+  text-shadow: 0 2px 8px #06101f, 0 0 12px rgb(40 123 255 / 34%), 0 0 28px rgb(214 175 62 / 16%);
+}
+
+/* Music WS — nocturnal electronic sound installation. */
+.music-screen {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  isolation: isolate;
+  background: #05050c;
+  color: #f5f2ff;
+}
+
+.music-screen__backdrop,
+.music-screen__scene,
+.music-screen__scene > div {
+  position: absolute !important;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.music-screen__backdrop { z-index: 0; object-fit: cover; object-position: center; }
+.music-screen__scene { z-index: 1; }
+.music-screen__scene canvas { display: block; }
+
+.music-screen__veil {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgb(4 4 12 / 35%) 0%, transparent 28%, transparent 64%, rgb(4 4 12 / 82%) 100%), radial-gradient(ellipse at 50% 45%, transparent 18%, rgb(3 3 10 / 25%) 76%, rgb(3 3 10 / 56%) 100%);
+}
+
+.music-screen__topline {
+  position: absolute;
+  z-index: 4;
+  inset: clamp(24px, 5vh, 52px) clamp(24px, 5vw, 72px) auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  pointer-events: none;
+}
+
+.music-screen__logo {
+  width: clamp(84px, 10vw, 132px);
+  height: auto;
+  filter: drop-shadow(0 0 20px rgb(161 77 255 / 25%));
+}
+
+.music-screen__timer { display: grid; justify-items: end; color: #e7e4f4; text-shadow: 0 1px 9px #080710; }
+.music-screen__timer .waiting-chronometer__parts { font-size: clamp(0.82rem, 1.4vw, 1.08rem); letter-spacing: 0.08em; }
+
+.music-screen__notes { position: absolute; z-index: 3; inset: 0; pointer-events: none; }
+.music-note { position: absolute; display: block; color: #d7baff; text-shadow: 0 0 10px #9b4dff, 0 0 30px rgb(57 140 255 / 72%); animation: music-note-float 8s ease-in-out infinite alternate; }
+.music-note--one { top: 31%; left: 22%; font-size: clamp(1.6rem, 3vw, 3rem); }
+.music-note--two { top: 41%; right: 19%; color: #a7eaff; font-size: clamp(1.2rem, 2.4vw, 2.3rem); animation-delay: -2.7s; }
+.music-note--three { top: 22%; right: 31%; color: #e9a9fc; font-size: clamp(0.9rem, 1.8vw, 1.8rem); animation-delay: -5.3s; }
+
+.music-screen__footer { position: absolute; z-index: 4; right: 20px; bottom: clamp(34px, 6vh, 66px); left: 20px; display: grid; justify-items: center; gap: 8px; text-align: center; pointer-events: none; }
+.music-screen__footer h1 { margin: 0; color: #f4edff; font-size: clamp(1rem, 2.1vw, 1.65rem); font-weight: 400; letter-spacing: 0.17em; text-shadow: 0 0 22px rgb(155 77 255 / 44%), 0 2px 12px #000; }
+
+@keyframes music-note-float { from { transform: translate3d(0, 0, 0) rotate(-8deg); opacity: 0.52; } to { transform: translate3d(12px, -20px, 0) rotate(8deg); opacity: 0.92; } }
+
+/* Rocket League WS — night-match arena with a headlight reveal. */
+.rocket-screen {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  isolation: isolate;
+  background: #02050b;
+  color: #eef5ff;
+}
+
+.rocket-screen__scene,
+.rocket-screen__scene > div {
+  position: absolute !important;
+  z-index: 1;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.rocket-screen__scene canvas { display: block; }
+.rocket-screen__blackout { position: absolute; z-index: 2; inset: 0; background: #010207; pointer-events: none; animation: rocket-headlight-reveal 4.6s cubic-bezier(0.42, 0, 0.5, 1) 0.25s both; }
+.rocket-screen__ui { opacity: 0; animation: rocket-ui-arrive 1.2s ease-out 3.2s forwards; }
+.rocket-screen__header { position: absolute; z-index: 4; inset: clamp(24px, 5vh, 52px) clamp(24px, 5vw, 72px) auto; display: flex; justify-content: space-between; align-items: flex-start; pointer-events: none; }
+.rocket-screen__logo { width: clamp(84px, 10vw, 132px); height: auto; filter: drop-shadow(0 0 18px rgb(37 138 255 / 28%)); }
+.fraudes-mark { position: relative; display: block; aspect-ratio: 1; flex: none; isolation: isolate; }
+.fraudes-mark__source { display: block; width: 100%; height: auto; opacity: 0; }
+.fraudes-mark::before { position: absolute; inset: 0; background: linear-gradient(132deg, #f1ddb0 3%, #8a8060 24%, #b8a577 42%, #4f594e 58%, #b17a3e 77%, #d7bd85 96%); mask-image: var(--fraudes-mark-image); mask-repeat: no-repeat; mask-position: center; mask-size: contain; -webkit-mask-image: var(--fraudes-mark-image); -webkit-mask-repeat: no-repeat; -webkit-mask-position: center; -webkit-mask-size: contain; content: ""; }
+.fraudes-mark--army { filter: drop-shadow(0 0 11px rgb(188 137 67 / 24%)); }
+.fraudes-mark--rocket::before { background: linear-gradient(145deg, #55c5ff 0%, #2378f0 43%, #d8eaff 50%, #ff9a43 57%, #ed632d 100%); }
+.fraudes-mark--rocket { filter: drop-shadow(0 0 12px rgb(37 138 255 / 34%)); }
+
+/* Army / Black Ops II — dust, trench haze and restrained searchlight spill. */
+.army-screen { position: absolute; inset: 0; overflow: hidden; isolation: isolate; background: #080909; color: #e6e1d6; }
+.army-screen__backdrop { z-index: 0; object-fit: cover; object-position: center 54%; }
+.army-screen__atmosphere,
+.army-screen__scene,
+.army-screen__scene > div { position: absolute !important; inset: 0; width: 100% !important; height: 100% !important; pointer-events: none; }
+.army-screen__atmosphere { z-index: 1; }
+.army-screen__scene { z-index: 2; }
+.army-screen__scene canvas { display: block; }
+.army-screen__grade { position: absolute; z-index: 2; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgb(5 7 8 / 28%), transparent 34%, rgb(6 7 7 / 14%) 66%, rgb(5 6 6 / 48%)), radial-gradient(ellipse at 50% 40%, transparent 24%, rgb(3 5 5 / 28%) 100%); }
+.army-screen__fog { position: absolute; z-index: 1; right: -10vw; bottom: 8%; left: -10vw; height: 40%; overflow: hidden; opacity: 0.43; filter: blur(25px); mix-blend-mode: screen; }
+.army-screen__fog span { position: absolute; bottom: -28%; width: 56vw; height: 72%; border-radius: 50%; background: radial-gradient(ellipse, rgb(169 160 140 / 26%) 0%, rgb(139 137 123 / 15%) 36%, transparent 72%); animation: army-haze-drift 24s ease-in-out infinite alternate; }
+.army-screen__fog span:nth-child(1) { left: -8%; }
+.army-screen__fog span:nth-child(2) { left: 28%; bottom: -37%; width: 64vw; animation-delay: -9s; animation-duration: 31s; }
+.army-screen__fog span:nth-child(3) { right: -9%; left: auto; bottom: -20%; animation-delay: -15s; animation-duration: 27s; }
+.army-screen__beams { position: absolute; z-index: 0; inset: 0; overflow: hidden; }
+.army-screen__beam { position: absolute; top: 6%; width: 52vw; height: 68%; opacity: 0.15; filter: blur(22px); mix-blend-mode: screen; transform-origin: 50% 0; animation: army-searchlight 13s ease-in-out infinite alternate; }
+.army-screen__beam--left { left: -10%; background: linear-gradient(180deg, rgb(220 179 119 / 23%), transparent 76%); clip-path: polygon(16% 0, 20% 0, 100% 100%, 38% 100%); transform: rotate(-8deg); }
+.army-screen__beam--right { right: -11%; background: linear-gradient(180deg, rgb(228 194 147 / 22%), transparent 78%); clip-path: polygon(75% 0, 79% 0, 64% 100%, 0 100%); transform: rotate(7deg); animation-delay: -6.5s; }
+.army-screen__topline { position: absolute; z-index: 4; inset: clamp(24px, 5vh, 52px) clamp(24px, 5vw, 72px) auto; display: flex; justify-content: space-between; color: rgb(223 218 203 / 60%); font-size: 0.58rem; letter-spacing: 0.2em; text-shadow: 0 2px 8px #000; }
+.army-screen__lockup { position: absolute; z-index: 4; top: 46%; left: 50%; display: grid; width: min(90vw, 560px); justify-items: center; gap: clamp(9px, 1.7vh, 18px); transform: translate(-50%, -50%); text-align: center; pointer-events: none; }
+.army-screen__logo { width: clamp(270px, 27vw, 340px); }
+.army-screen__designation { margin: -20px 0 0; color: rgb(202 189 158 / 76%); font-size: 0.56rem; letter-spacing: 0.24em; text-shadow: 0 2px 7px #000; }
+.army-screen__timer { display: grid; justify-items: center; gap: 7px; color: #ece5d7; text-shadow: 0 2px 9px #000; }
+.army-screen__timer > span { color: rgb(220 208 186 / 67%); font-size: 0.56rem; letter-spacing: 0.2em; }
+.army-screen__timer .waiting-chronometer__parts { font-size: clamp(1rem, 1.8vw, 1.32rem); letter-spacing: 0.09em; }
+.army-screen__lockup h1 { margin: 4px 0 0; color: #f0e9da; font-size: clamp(1rem, 2vw, 1.55rem); font-weight: 500; letter-spacing: 0.22em; text-shadow: 0 2px 9px #000, 0 0 22px rgb(173 131 75 / 23%); }
+.army-screen__footer { position: absolute; z-index: 4; right: 28px; bottom: clamp(24px, 4vh, 42px); left: 28px; display: flex; justify-content: space-between; color: rgb(217 212 198 / 46%); font-size: 0.52rem; letter-spacing: 0.18em; text-shadow: 0 2px 8px #000; pointer-events: none; }
+@keyframes army-haze-drift { from { transform: translate3d(-4vw, 4%, 0) scale(0.94); } to { transform: translate3d(6vw, -8%, 0) scale(1.08); } }
+@keyframes army-searchlight { from { opacity: 0.08; } to { opacity: 0.23; } }
+.rocket-screen__timer { display: grid; justify-items: end; color: #ecf2ff; text-shadow: 0 1px 9px #000; }
+.rocket-screen__timer .waiting-chronometer__parts { font-size: clamp(0.82rem, 1.4vw, 1.08rem); letter-spacing: 0.08em; }
+.rocket-screen__footer { position: absolute; z-index: 4; right: 20px; bottom: clamp(32px, 5vh, 58px); left: 20px; display: grid; justify-items: center; text-align: center; pointer-events: none; }
+.rocket-screen__footer h1 { margin: 0; color: #f1f7ff; font-size: clamp(1.05rem, 2.4vw, 1.9rem); font-weight: 400; letter-spacing: 0.18em; text-shadow: 0 0 22px rgb(37 138 255 / 35%), 0 2px 12px #000; }
+
+@keyframes rocket-headlight-reveal {
+  0% { opacity: 1; }
+  17% { opacity: 0.93; }
+  45% { opacity: 0.62; }
+  75% { opacity: 0.16; }
+  100% { opacity: 0; }
+}
+
+@keyframes rocket-ui-arrive { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+@media (max-width: 640px) {
+  .music-screen__topline, .rocket-screen__header { inset: 20px 20px auto; }
+  .army-screen__topline { inset: 20px 18px auto; font-size: 0.42rem; letter-spacing: 0.13em; }
+  .army-screen__logo { width: 265px; }
+  .army-screen__lockup { top: 45%; gap: 9px; }
+  .army-screen__designation, .army-screen__timer > span { font-size: 0.46rem; letter-spacing: 0.14em; }
+  .army-screen__timer .waiting-chronometer__parts { font-size: 0.88rem; }
+  .army-screen__lockup h1 { font-size: 0.96rem; letter-spacing: 0.15em; }
+  .army-screen__footer { right: 16px; bottom: 20px; left: 16px; font-size: 0.4rem; letter-spacing: 0.12em; }
+  .music-screen__logo, .rocket-screen__logo { width: 76px; }
+  .music-screen__timer .waiting-chronometer__parts, .rocket-screen__timer .waiting-chronometer__parts { font-size: 0.72rem; }
+  .music-screen__footer, .rocket-screen__footer { bottom: 42px; }
+  .music-screen__footer h1, .rocket-screen__footer h1 { max-width: 90vw; font-size: 0.94rem; letter-spacing: 0.12em; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .music-note { animation: none; }
+  .army-screen__fog span, .army-screen__beam { animation: none; }
+  .rocket-screen__blackout { animation: none; opacity: 0; }
+  .rocket-screen__ui { animation: none; opacity: 1; }
+}
+
+@media (max-width: 640px) {
+  .valorant-lockup { width: 94vw; gap: 10px; }
+  .valorant-logo { width: clamp(165px, 54vw, 260px); max-height: min(42vh, 350px); }
+  .valorant-lockup .waiting-chronometer__parts { font-size: clamp(0.74rem, 3vw, 1rem); }
+}
+
+@media (max-height: 620px) {
+  .valorant-lockup { gap: 6px; }
+  .valorant-logo { max-height: min(39vh, 320px); }
+}
+
+@media (max-width: 640px) {
+  .fraunida-topline,
+  .fraunida-bottomline {
+    right: 16px;
+    left: 16px;
+    font-size: 0.48rem;
+    letter-spacing: 0.12em;
+  }
+
+  .fraunida-topline { top: 20px; }
+  .fraunida-bottomline { bottom: 20px; }
+  .fraunida-screen { --fraunida-sun-size: clamp(165px, 52vw, 260px); }
+  .fraunida-sun { top: 21%; }
+  .fraunida-lockup { top: 21%; gap: 8px; }
+  .fraunida-palm { bottom: 15%; width: 34vw; }
+}
+
+@media (max-height: 620px) {
+  .fraunida-screen { --fraunida-sun-size: min(25vw, 36vh); }
+  .fraunida-lockup { top: 15%; gap: 5px; }
+  .fraunida-topline { top: 16px; }
+  .fraunida-bottomline { bottom: 16px; }
+  .fraunida-sun { top: 15%; }
+}
+
+@keyframes fraunida-sky-arrive { from { opacity: 0; transform: scale(1.035); } to { opacity: 1; transform: scale(1); } }
+@keyframes fraunida-lockup-arrive { from { opacity: 0; transform: translate(-50%, 14px) scale(0.985); filter: blur(5px); } to { opacity: 1; transform: translate(-50%, 0) scale(1); filter: blur(0); } }
+@keyframes fraunida-logo-glow { from { opacity: 0.5; transform: scale(0.93); } to { opacity: 0.9; transform: scale(1.08); } }
+@keyframes fraunida-city-drift { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@keyframes background-arrive {
+  to { opacity: 1; }
+}
+
+@keyframes rail-arrive {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes particles-arrive {
+  to { opacity: 1; }
+}
+
+@keyframes emblem-arrive {
+  0% { opacity: 0; filter: blur(7px); transform: scale(0.965); }
+  100% { opacity: 1; filter: blur(0); transform: scale(1); }
+}
+
+@keyframes title-arrive {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes emblem-glow {
+  from { opacity: 0.42; transform: scale(0.98); }
+  to { opacity: 0.72; transform: scale(1.04); }
+}
+
+@keyframes light-streak-pass {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) rotate(var(--streak-angle)) scaleX(0.55);
+  }
+  13% {
+    opacity: var(--streak-intensity);
+  }
+  78% {
+    opacity: var(--streak-intensity);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--streak-travel), 0, 0) rotate(var(--streak-angle)) scaleX(0.88);
+  }
+}
+
+@keyframes waiting-sequence-enter {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes cities-left {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@keyframes cities-right {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
+}
+
+@media (max-width: 640px) {
+  :root {
+    --page-gutter: 12px;
+    --rail-height: 40px;
+  }
+
+  .city-marquee__sequence {
+    grid-template-columns: repeat(7, minmax(clamp(96px, 25vw, 132px), 1fr));
+    gap: clamp(14px, 4vw, 20px);
+  }
+
+  .city-marquee__city {
+    gap: 6px;
+    font-size: 0.58rem;
+    letter-spacing: 0.1em;
+  }
+
+  .waiting-emblem {
+    width: clamp(175px, 49vw, 265px);
+  }
+
+  .waiting-title {
+    max-width: 86vw;
+    font-size: 0.8rem;
+    letter-spacing: 0.09em;
+  }
+
+  .runeterra-lockup {
+    top: 44%;
+    width: 94vw;
+    gap: 9px;
+  }
+
+  .runeterra-logo {
+    width: clamp(165px, 50vw, 245px);
+    max-height: min(36vh, 300px);
+    transform: translateY(18px);
+  }
+
+  .runeterra-lockup__copy {
+    transform: translateY(-18px);
+  }
+
+  .runeterra-lockup .waiting-chronometer__parts {
+    font-size: clamp(0.74rem, 3vw, 1rem);
+  }
+
+  .runeterra-tagline {
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+  }
+}
+
+@media (max-height: 600px) and (min-width: 641px) {
+  :root {
+    --rail-height: 34px;
+  }
+
+  .waiting-emblem {
+    width: min(28vw, 38vh);
+  }
+
+  .waiting-lockup {
+    gap: 6px;
+  }
+
+  .runeterra-lockup {
+    gap: 6px;
+  }
+
+  .runeterra-logo {
+    width: min(26vw, 34vh);
+    max-height: 34vh;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .waiting-screen::before,
+  .waiting-rail,
+  .waiting-particles,
+  .waiting-streaks,
+  .waiting-emblem,
+  .waiting-title {
+    opacity: 1;
+    filter: none;
+    transform: none;
+  }
+
+  .waiting-light-streak {
+    display: none;
+  }
 }

@@ -1,36 +1,39 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+﻿# Fraudes - Waiting Screens
 
-## Getting Started
+Full-screen experience that cycles through the Fraudes universes. Scenes share the sequence engine, countdown and audio player while keeping their visual components independent.
 
-First, run the development server:
+## Development
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Production
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+npm run start
+```
 
-## Learn More
+The project uses Next.js with the Node.js runtime. No environment variables are currently required. Public images, fonts and models remain under `public/`.
 
-To learn more about Next.js, take a look at the following resources:
+## Sequence and audio
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Order, IDs, transitions, fallback durations and tracks are configured in `components/waiting/sequence/config.ts`. A track normally ends on the audio `ended` event; the fallback duration is only used when playback fails. The engine selects a random track the first time a screen appears, then avoids replaying its previous track when multiple tracks are configured. Music has four tracks and Rocket League has two; both use 40-second fallback durations if playback fails.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Audio files are stored under `private-audio/`, outside `public/`. The player receives them from `/api/audio/:id`, a server route with an allowlist and support for HTTP Range requests used by audio players. `next.config.ts` includes these files in production route tracing. Keep `private-audio/` alongside the Node.js server when deploying.
 
-## Deploy on Vercel
+The route hides static file paths and names and rejects arbitrary file paths. It is not authentication: a visitor can still retrieve the audio bytes their browser requests. The project has no login or access control system.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+The Music and Rocket League tracks are configured as opaque IDs in `config.ts` and mapped to private filenames by the audio route.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Rocket League assets
+
+Public GLBs are under `public/models/rocket-league/`. Octane and Fennec are normalized from their bounding boxes because their glTF scenes contain a parent scale transform of 100. The ball, Octane and Fennec are loaded by the scene and share Three.js GLTF caching.
+
+## Publishing
+
+Do not commit secrets or `.env` files. No GitHub push or external deployment is performed automatically.
