@@ -62,7 +62,6 @@ export const WAITING_SEQUENCE: readonly WaitingScreenDefinition[] = [
     fallbackDurationMs: 40_050,
     resources: [
       { src: "/images/runeterra-sanctuary-background.png", type: "image" },
-      { src: "/fonts/riot-games.woff2", type: "font", family: "RiotGames" },
     ],
     music: [
       { src: "/api/audio/e2d11c", volume: 0.35 },
@@ -88,7 +87,6 @@ export const WAITING_SEQUENCE: readonly WaitingScreenDefinition[] = [
     ],
     resources: [
       { src: "/images/valorant-arena-wallpaper.png", type: "image" },
-      { src: "/fonts/riot-games.woff2", type: "font", family: "RiotGames" },
     ],
     load: () => import("../screens/valorant/ValorantWaitingScreen"),
   },

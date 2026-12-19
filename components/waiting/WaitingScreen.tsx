@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import FraudesLogo from "@/references/Logo.png";
+import FraudesLogo from "@/public/images/fraudes-logo.png";
 import GoldenParticles from "@/components/three/GoldenParticles";
 import CinematicLightStreaks from "./CinematicLightStreaks";
 import CityMarquee from "./CityMarquee";
