@@ -8,8 +8,16 @@ const manrope = Manrope({
 });
 
 export const metadata: Metadata = {
-  title: "Fraudes — Une nouvelle ère approche",
+  title: "Fraudes",
   description: "Une nouvelle ère approche.",
+  openGraph: {
+    title: "Fraudes",
+    description: "Une nouvelle ère approche.",
+  },
+  twitter: {
+    title: "Fraudes",
+    description: "Une nouvelle ère approche.",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
