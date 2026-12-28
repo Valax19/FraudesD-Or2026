@@ -2,6 +2,7 @@ import { createReadStream } from "node:fs";
 import { stat } from "node:fs/promises";
 import path from "node:path";
 import { Readable } from "node:stream";
+import { getActiveSession } from "@/lib/auth";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -32,8 +33,16 @@ function rangeNotSatisfiable(size: number) {
 }
 
 async function serveAudio(request: Request, id: string, headOnly = false) {
+  const session = await getActiveSession(request.headers);
+  if (!session) {
+    return new Response(null, {
+      status: 401,
+      headers: { "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" },
+    });
+  }
+
+  if (!Object.hasOwn(AUDIO_FILES, id)) return new Response(null, { status: 404 });
   const asset = AUDIO_FILES[id];
-  if (!asset) return new Response(null, { status: 404 });
 
   const filePath = path.join(process.cwd(), "private-audio", asset.file);
   let size: number;
@@ -67,7 +76,7 @@ async function serveAudio(request: Request, id: string, headOnly = false) {
 
   const headers = new Headers({
     "Accept-Ranges": "bytes",
-    "Cache-Control": "private, max-age=3600",
+    "Cache-Control": "private, no-store",
     "Content-Length": String(end - start + 1),
     "Content-Type": asset.type,
     "X-Content-Type-Options": "nosniff",
