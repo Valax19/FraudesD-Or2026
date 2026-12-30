@@ -1,0 +1,1029 @@
+{
+  "version": 1,
+  "section": "themes",
+  "themes": [
+    {
+      "name": "Minuit",
+      "questions": [
+        {
+          "text": "Combien de secondes séparent 23 h 59 de minuit ?",
+          "answer": "60",
+          "gorgée": [
+            "60",
+            "30"
+          ],
+          "shot": [
+            "60",
+            "30",
+            "90",
+            "120"
+          ]
+        },
+        {
+          "text": "Que change-t-on traditionnellement à minuit le 31 décembre ?",
+          "answer": "D’année",
+          "gorgée": [
+            "De siècle chaque année",
+            "D’année"
+          ],
+          "shot": [
+            "De saison",
+            "D’année",
+            "De siècle chaque année",
+            "De fuseau horaire"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "À table",
+      "questions": [
+        {
+          "text": "Quel couvert a des dents ?",
+          "answer": "La fourchette",
+          "gorgée": [
+            "La cuillère",
+            "La fourchette"
+          ],
+          "shot": [
+            "La cuillère",
+            "Le verre",
+            "La serviette",
+            "La fourchette"
+          ]
+        },
+        {
+          "text": "Dans quel récipient verse-t-on la soupe à table pour la servir ?",
+          "answer": "La soupière",
+          "gorgée": [
+            "La soupière",
+            "La cafetière"
+          ],
+          "shot": [
+            "Le saladier",
+            "La carafe",
+            "La soupière",
+            "La cafetière"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Échec et mat",
+      "questions": [
+        {
+          "text": "Quelle pièce saute par-dessus les autres aux échecs ?",
+          "answer": "Le cavalier",
+          "gorgée": [
+            "Le cavalier",
+            "La tour"
+          ],
+          "shot": [
+            "Le fou",
+            "Le cavalier",
+            "La tour",
+            "Le roi"
+          ]
+        },
+        {
+          "text": "Combien de cases compte un échiquier classique ?",
+          "answer": "64",
+          "gorgée": [
+            "32",
+            "64"
+          ],
+          "shot": [
+            "32",
+            "81",
+            "100",
+            "64"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "À vos marques",
+      "questions": [
+        {
+          "text": "Que passe-t-on lors d’un relais en athlétisme ?",
+          "answer": "Un témoin",
+          "gorgée": [
+            "Un drapeau",
+            "Un témoin"
+          ],
+          "shot": [
+            "Un témoin",
+            "Un drapeau",
+            "Une balle",
+            "Une médaille"
+          ]
+        },
+        {
+          "text": "Quelle forme possède une piste d’athlétisme de stade ?",
+          "answer": "Ovale",
+          "gorgée": [
+            "Ovale",
+            "Carrée"
+          ],
+          "shot": [
+            "Triangulaire",
+            "En huit",
+            "Ovale",
+            "Carrée"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Vertige",
+      "questions": [
+        {
+          "text": "Quel instrument indique une altitude ?",
+          "answer": "L’altimètre",
+          "gorgée": [
+            "L’altimètre",
+            "Le chronomètre"
+          ],
+          "shot": [
+            "La boussole",
+            "Le thermomètre",
+            "L’altimètre",
+            "Le chronomètre"
+          ]
+        },
+        {
+          "text": "Quelle direction indique l’aiguille aimantée rouge d’une boussole ?",
+          "answer": "Le nord magnétique",
+          "gorgée": [
+            "Le sud",
+            "Le nord magnétique"
+          ],
+          "shot": [
+            "L’est",
+            "L’ouest",
+            "Le nord magnétique",
+            "Le sud"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Planète bleue",
+      "questions": [
+        {
+          "text": "Quel est le plus vaste océan ?",
+          "answer": "Pacifique",
+          "gorgée": [
+            "Indien",
+            "Pacifique"
+          ],
+          "shot": [
+            "Indien",
+            "Arctique",
+            "Atlantique",
+            "Pacifique"
+          ]
+        },
+        {
+          "text": "Quel est le nom de notre planète ?",
+          "answer": "Terre",
+          "gorgée": [
+            "Terre",
+            "Mars"
+          ],
+          "shot": [
+            "Terre",
+            "Mars",
+            "Vénus",
+            "Jupiter"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Les mots",
+      "questions": [
+        {
+          "text": "Quel est le pluriel de cheval ?",
+          "answer": "Chevaux",
+          "gorgée": [
+            "Chevaux",
+            "Chevals"
+          ],
+          "shot": [
+            "Chevals",
+            "Chevaus",
+            "Chevales",
+            "Chevaux"
+          ]
+        },
+        {
+          "text": "Lequel de ces mots est un verbe à l’infinitif ?",
+          "answer": "Danser",
+          "gorgée": [
+            "Bal",
+            "Danser"
+          ],
+          "shot": [
+            "Danser",
+            "Bal",
+            "Scène",
+            "Rapide"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Cinéma",
+      "questions": [
+        {
+          "text": "Comment nomme-t-on le texte qui défile à la fin d’un film ?",
+          "answer": "Le générique",
+          "gorgée": [
+            "La bande-annonce",
+            "Le générique"
+          ],
+          "shot": [
+            "Le générique",
+            "La bande-annonce",
+            "Le scénario",
+            "L’affiche"
+          ]
+        },
+        {
+          "text": "Comment nomme-t-on un film de courte durée ?",
+          "answer": "Un court métrage",
+          "gorgée": [
+            "Un court métrage",
+            "Un épisode pilote"
+          ],
+          "shot": [
+            "Un court métrage",
+            "Un épisode pilote",
+            "Une trilogie",
+            "Un long métrage"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "L’heure tourne",
+      "questions": [
+        {
+          "text": "Combien de minutes y a-t-il dans deux heures ?",
+          "answer": "120",
+          "gorgée": [
+            "120",
+            "100"
+          ],
+          "shot": [
+            "60",
+            "180",
+            "120",
+            "100"
+          ]
+        },
+        {
+          "text": "Quelle aiguille indique les heures sur une montre classique ?",
+          "answer": "La petite",
+          "gorgée": [
+            "La grande",
+            "La petite"
+          ],
+          "shot": [
+            "La petite",
+            "La grande",
+            "La trotteuse",
+            "La boussole"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Dans la poche",
+      "questions": [
+        {
+          "text": "Que protège une coque de téléphone ?",
+          "answer": "Le téléphone",
+          "gorgée": [
+            "Les clés",
+            "Le téléphone"
+          ],
+          "shot": [
+            "Le portefeuille",
+            "Le téléphone",
+            "Les clés",
+            "Les lunettes"
+          ]
+        },
+        {
+          "text": "Quel objet ouvre une serrure classique ?",
+          "answer": "Une clé",
+          "gorgée": [
+            "Une clé",
+            "Une pièce"
+          ],
+          "shot": [
+            "Un ticket",
+            "Un crayon",
+            "Une clé",
+            "Une pièce"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Plein phare",
+      "questions": [
+        {
+          "text": "Quel véhicule roule sur des rails ?",
+          "answer": "Un tramway",
+          "gorgée": [
+            "Un tramway",
+            "Un vélo"
+          ],
+          "shot": [
+            "Un vélo",
+            "Une moto",
+            "Un bus",
+            "Un tramway"
+          ]
+        },
+        {
+          "text": "Quel véhicule flotte sur l’eau ?",
+          "answer": "Un voilier",
+          "gorgée": [
+            "Une berline",
+            "Un voilier"
+          ],
+          "shot": [
+            "Une berline",
+            "Un camion",
+            "Un métro",
+            "Un voilier"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Météo",
+      "questions": [
+        {
+          "text": "Quelle précipitation forme des flocons ?",
+          "answer": "La neige",
+          "gorgée": [
+            "La pluie",
+            "La neige"
+          ],
+          "shot": [
+            "La pluie",
+            "La grêle",
+            "La rosée",
+            "La neige"
+          ]
+        },
+        {
+          "text": "Qu’entend-on pendant un orage ?",
+          "answer": "Le tonnerre",
+          "gorgée": [
+            "Le tonnerre",
+            "Un éclair"
+          ],
+          "shot": [
+            "Un arc-en-ciel",
+            "Le tonnerre",
+            "Un éclair",
+            "Une éclaircie"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tout en rythme",
+      "questions": [
+        {
+          "text": "Quel mot désigne la vitesse d’un morceau ?",
+          "answer": "Tempo",
+          "gorgée": [
+            "Tempo",
+            "Solo"
+          ],
+          "shot": [
+            "Accord",
+            "Refrain",
+            "Tempo",
+            "Solo"
+          ]
+        },
+        {
+          "text": "Quel ensemble chante à plusieurs voix ?",
+          "answer": "Une chorale",
+          "gorgée": [
+            "Un quatuor à cordes",
+            "Une chorale"
+          ],
+          "shot": [
+            "Une fanfare",
+            "Un orchestre à vents",
+            "Une chorale",
+            "Un quatuor à cordes"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Bon voyage",
+      "questions": [
+        {
+          "text": "Quel document présente les frontières sur papier ?",
+          "answer": "Une carte",
+          "gorgée": [
+            "Un billet",
+            "Une carte"
+          ],
+          "shot": [
+            "Un billet",
+            "Un reçu",
+            "Un menu",
+            "Une carte"
+          ]
+        },
+        {
+          "text": "Où les avions décollent-ils ?",
+          "answer": "À l’aéroport",
+          "gorgée": [
+            "À l’aéroport",
+            "Au port"
+          ],
+          "shot": [
+            "Au garage",
+            "À l’aéroport",
+            "Au port",
+            "À la gare"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Pixel parfait",
+      "questions": [
+        {
+          "text": "Quel périphérique permet de déplacer le pointeur ?",
+          "answer": "La souris",
+          "gorgée": [
+            "La souris",
+            "Le micro"
+          ],
+          "shot": [
+            "La souris",
+            "Le micro",
+            "Le haut-parleur",
+            "Le scanner"
+          ]
+        },
+        {
+          "text": "Quel composant affiche les images ?",
+          "answer": "L’écran",
+          "gorgée": [
+            "Le clavier",
+            "L’écran"
+          ],
+          "shot": [
+            "L’écran",
+            "Le clavier",
+            "Le pavé tactile",
+            "Le routeur"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Faits de jeu",
+      "questions": [
+        {
+          "text": "Combien de faces possède un dé cubique ?",
+          "answer": "Six",
+          "gorgée": [
+            "Cinq",
+            "Six"
+          ],
+          "shot": [
+            "Cinq",
+            "Huit",
+            "Dix",
+            "Six"
+          ]
+        },
+        {
+          "text": "Quelle couleur est absente d’un jeu de cartes français classique ?",
+          "answer": "Le trèfle bleu",
+          "gorgée": [
+            "Le trèfle bleu",
+            "Le pique noir"
+          ],
+          "shot": [
+            "Le cœur rouge",
+            "Le carreau rouge",
+            "Le trèfle bleu",
+            "Le pique noir"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "La ménagerie",
+      "questions": [
+        {
+          "text": "Quel animal ronronne le plus souvent sur le canapé ?",
+          "answer": "Le chat",
+          "gorgée": [
+            "Le chat",
+            "Le canard"
+          ],
+          "shot": [
+            "Le chat",
+            "Le canard",
+            "Le poisson",
+            "Le cheval"
+          ]
+        },
+        {
+          "text": "Quel oiseau fait la roue ?",
+          "answer": "Le paon",
+          "gorgée": [
+            "L’autruche",
+            "Le paon"
+          ],
+          "shot": [
+            "L’autruche",
+            "Le merle",
+            "La poule",
+            "Le paon"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Formes libres",
+      "questions": [
+        {
+          "text": "Combien de côtés possède un hexagone ?",
+          "answer": "Six",
+          "gorgée": [
+            "Sept",
+            "Six"
+          ],
+          "shot": [
+            "Sept",
+            "Huit",
+            "Cinq",
+            "Six"
+          ]
+        },
+        {
+          "text": "Quelle figure plane possède trois côtés ?",
+          "answer": "Le triangle",
+          "gorgée": [
+            "Le triangle",
+            "Le cercle"
+          ],
+          "shot": [
+            "Le losange",
+            "Le triangle",
+            "Le cercle",
+            "Le rectangle"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Le grand bain",
+      "questions": [
+        {
+          "text": "Avec quoi se propulse-t-on en aviron ?",
+          "answer": "Des rames",
+          "gorgée": [
+            "Des rames",
+            "Un volant"
+          ],
+          "shot": [
+            "Des rames",
+            "Un volant",
+            "Une hélice",
+            "Une pédale"
+          ]
+        },
+        {
+          "text": "Quel accessoire permet de respirer à la surface, visage sous l’eau ?",
+          "answer": "Un tuba",
+          "gorgée": [
+            "Un bonnet",
+            "Un tuba"
+          ],
+          "shot": [
+            "Un bonnet",
+            "Des palmes",
+            "Un masque seul",
+            "Un tuba"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Jeux de piste",
+      "questions": [
+        {
+          "text": "Quelle empreinte laisse un vélo dans la boue ?",
+          "answer": "Un pneu",
+          "gorgée": [
+            "Une patte",
+            "Un pneu"
+          ],
+          "shot": [
+            "Une main",
+            "Un pneu",
+            "Une patte",
+            "Une chaussure"
+          ]
+        },
+        {
+          "text": "Qu’utilise-t-on pour grossir un indice ?",
+          "answer": "Une loupe",
+          "gorgée": [
+            "Une loupe",
+            "Une gomme"
+          ],
+          "shot": [
+            "Une loupe",
+            "Une gomme",
+            "Une boussole",
+            "Un sifflet"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Le jardin",
+      "questions": [
+        {
+          "text": "Quel arbre produit les pommes ?",
+          "answer": "Le pommier",
+          "gorgée": [
+            "Le pommier",
+            "Le poirier"
+          ],
+          "shot": [
+            "Le figuier",
+            "Le pommier",
+            "Le poirier",
+            "Le cerisier"
+          ]
+        },
+        {
+          "text": "Quelle partie de la plante absorbe l’eau du sol ?",
+          "answer": "Les racines",
+          "gorgée": [
+            "La fleur",
+            "Les racines"
+          ],
+          "shot": [
+            "Les racines",
+            "La fleur",
+            "Le fruit",
+            "Les pétales"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "En scène",
+      "questions": [
+        {
+          "text": "Qu’applaudit le public après un spectacle ?",
+          "answer": "Les artistes",
+          "gorgée": [
+            "Les sièges",
+            "Les artistes"
+          ],
+          "shot": [
+            "Les murs",
+            "Le plafond",
+            "Les artistes",
+            "Les sièges"
+          ]
+        },
+        {
+          "text": "Comment nomme-t-on l’espace caché sur les côtés de la scène ?",
+          "answer": "Les coulisses",
+          "gorgée": [
+            "Les coulisses",
+            "La fosse"
+          ],
+          "shot": [
+            "Le parterre",
+            "Les coulisses",
+            "La fosse",
+            "Le balcon"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Le dressing",
+      "questions": [
+        {
+          "text": "Que porte-t-on généralement aux mains en hiver ?",
+          "answer": "Des gants",
+          "gorgée": [
+            "Des gants",
+            "Des chaussettes"
+          ],
+          "shot": [
+            "Des bottes",
+            "Une écharpe",
+            "Des gants",
+            "Des chaussettes"
+          ]
+        },
+        {
+          "text": "Que serre une ceinture de pantalon ?",
+          "answer": "La taille",
+          "gorgée": [
+            "Les poignets",
+            "La taille"
+          ],
+          "shot": [
+            "Les poignets",
+            "Le cou",
+            "La tête",
+            "La taille"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Les quatre saisons",
+      "questions": [
+        {
+          "text": "Quelle saison suit le printemps ?",
+          "answer": "L’été",
+          "gorgée": [
+            "L’hiver",
+            "L’été"
+          ],
+          "shot": [
+            "L’automne",
+            "Le printemps",
+            "L’été",
+            "L’hiver"
+          ]
+        },
+        {
+          "text": "Quelle saison précède le printemps ?",
+          "answer": "L’hiver",
+          "gorgée": [
+            "L’hiver",
+            "L’été"
+          ],
+          "shot": [
+            "L’hiver",
+            "L’été",
+            "L’automne",
+            "Le printemps"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Sur la route",
+      "questions": [
+        {
+          "text": "Quelle couleur de feu impose l’arrêt ?",
+          "answer": "Rouge",
+          "gorgée": [
+            "Rouge",
+            "Vert"
+          ],
+          "shot": [
+            "Blanc",
+            "Bleu",
+            "Rouge",
+            "Vert"
+          ]
+        },
+        {
+          "text": "Combien de roues a un tricycle ?",
+          "answer": "Trois",
+          "gorgée": [
+            "Deux",
+            "Trois"
+          ],
+          "shot": [
+            "Une",
+            "Trois",
+            "Deux",
+            "Quatre"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Photomaton",
+      "questions": [
+        {
+          "text": "Que déclenche-t-on pour éclairer un portrait sombre ?",
+          "answer": "Le flash",
+          "gorgée": [
+            "Le zoom",
+            "Le flash"
+          ],
+          "shot": [
+            "Le flash",
+            "Le zoom",
+            "Le retardateur",
+            "Le filtre"
+          ]
+        },
+        {
+          "text": "Quel objet stabilise l’appareil sur trois pieds ?",
+          "answer": "Un trépied",
+          "gorgée": [
+            "Un trépied",
+            "Un miroir"
+          ],
+          "shot": [
+            "Un cadre",
+            "Un trépied",
+            "Un miroir",
+            "Un objectif"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Un peu de logique",
+      "questions": [
+        {
+          "text": "Complétez la suite des doubles. 2, 4, 8…",
+          "answer": "16",
+          "gorgée": [
+            "16",
+            "12"
+          ],
+          "shot": [
+            "14",
+            "10",
+            "16",
+            "12"
+          ]
+        },
+        {
+          "text": "Complétez la suite des nombres impairs. 1, 3, 5…",
+          "answer": "7",
+          "gorgée": [
+            "6",
+            "7"
+          ],
+          "shot": [
+            "6",
+            "8",
+            "9",
+            "7"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Ça brille",
+      "questions": [
+        {
+          "text": "Quel métal précieux est de couleur jaune dans sa forme pure ?",
+          "answer": "L’or",
+          "gorgée": [
+            "L’argent",
+            "L’or"
+          ],
+          "shot": [
+            "Le platine",
+            "Le fer",
+            "L’or",
+            "L’argent"
+          ]
+        },
+        {
+          "text": "Quel objet réfléchit votre image ?",
+          "answer": "Un miroir",
+          "gorgée": [
+            "Un miroir",
+            "Un rideau"
+          ],
+          "shot": [
+            "Un tapis",
+            "Un coussin",
+            "Un miroir",
+            "Un rideau"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Au ralenti",
+      "questions": [
+        {
+          "text": "Quel animal porte sa maison en spirale ?",
+          "answer": "L’escargot",
+          "gorgée": [
+            "L’escargot",
+            "La limace"
+          ],
+          "shot": [
+            "L’escargot",
+            "La limace",
+            "La fourmi",
+            "La taupe"
+          ]
+        },
+        {
+          "text": "Quelle commande fige une vidéo ?",
+          "answer": "Pause",
+          "gorgée": [
+            "Lecture",
+            "Pause"
+          ],
+          "shot": [
+            "Volume",
+            "Pause",
+            "Lecture",
+            "Avance"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "À la lettre",
+      "questions": [
+        {
+          "text": "Quelle lettre vient après le F dans l’alphabet français ?",
+          "answer": "G",
+          "gorgée": [
+            "E",
+            "G"
+          ],
+          "shot": [
+            "G",
+            "E",
+            "H",
+            "I"
+          ]
+        },
+        {
+          "text": "Combien de lettres comporte le mot FRAUDE ?",
+          "answer": "Six",
+          "gorgée": [
+            "Six",
+            "Cinq"
+          ],
+          "shot": [
+            "Cinq",
+            "Sept",
+            "Huit",
+            "Six"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Dernier appel",
+      "questions": [
+        {
+          "text": "Combien de jours compte décembre ?",
+          "answer": "31",
+          "gorgée": [
+            "31",
+            "30"
+          ],
+          "shot": [
+            "31",
+            "30",
+            "28",
+            "29"
+          ]
+        },
+        {
+          "text": "Quel mois suit décembre ?",
+          "answer": "Janvier",
+          "gorgée": [
+            "Novembre",
+            "Janvier"
+          ],
+          "shot": [
+            "Février",
+            "Mars",
+            "Janvier",
+            "Novembre"
+          ]
+        }
+      ]
+    }
+  ]
+}

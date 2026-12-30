@@ -1,0 +1,263 @@
+{
+  "version": 1,
+  "section": "4-a-la-suite",
+  "four": {
+    "mystery": 5,
+    "topics": [
+      {
+        "name": "Les couleurs",
+        "oral": [
+          {
+            "text": "Couleur d’une banane mûre",
+            "answer": "Jaune"
+          },
+          {
+            "text": "Du ciel sans nuages",
+            "answer": "Bleu"
+          },
+          {
+            "text": "Du gazon frais",
+            "answer": "Vert"
+          },
+          {
+            "text": "De la neige fraîche",
+            "answer": "Blanc"
+          },
+          {
+            "text": "Du charbon",
+            "answer": "Noir"
+          },
+          {
+            "text": "Du rubis",
+            "answer": "Rouge"
+          },
+          {
+            "text": "Du mélange de rouge et de jaune",
+            "answer": "Orange"
+          },
+          {
+            "text": "Du mélange de rouge et de bleu en peinture",
+            "answer": "Violet"
+          },
+          {
+            "text": "Du flamant rose",
+            "answer": "Rose"
+          },
+          {
+            "text": "Du citron jaune",
+            "answer": "Jaune"
+          }
+        ]
+      },
+      {
+        "name": "Calcul mental",
+        "oral": [
+          {
+            "text": "Deux fois six",
+            "answer": "12"
+          },
+          {
+            "text": "Neuf moins trois",
+            "answer": "6"
+          },
+          {
+            "text": "Douze plus onze",
+            "answer": "23"
+          },
+          {
+            "text": "Sept fois sept",
+            "answer": "49"
+          },
+          {
+            "text": "Trente divisé par trois",
+            "answer": "10"
+          },
+          {
+            "text": "La moitié de cent",
+            "answer": "50"
+          },
+          {
+            "text": "Dix au carré",
+            "answer": "100"
+          },
+          {
+            "text": "Trois fois huit",
+            "answer": "24"
+          },
+          {
+            "text": "Sept plus cinq",
+            "answer": "12"
+          },
+          {
+            "text": "Vingt moins treize",
+            "answer": "7"
+          }
+        ]
+      },
+      {
+        "name": "En cuisine",
+        "oral": [
+          {
+            "text": "Ustensile pour égoutter les pâtes",
+            "answer": "Passoire"
+          },
+          {
+            "text": "Légume qui fait pleurer quand on le coupe",
+            "answer": "Oignon"
+          },
+          {
+            "text": "Appareil qui garde les aliments au frais",
+            "answer": "Réfrigérateur"
+          },
+          {
+            "text": "Ingrédient principal d’une omelette",
+            "answer": "Œuf"
+          },
+          {
+            "text": "Céréale des sushis",
+            "answer": "Riz"
+          },
+          {
+            "text": "Fruit du cidre de pomme",
+            "answer": "Pomme"
+          },
+          {
+            "text": "Couleur du chocolat blanc",
+            "answer": "Blanc"
+          },
+          {
+            "text": "Plat italien circulaire garni",
+            "answer": "Pizza"
+          },
+          {
+            "text": "Pain long et fin français",
+            "answer": "Baguette"
+          },
+          {
+            "text": "Fruit de la vigne",
+            "answer": "Raisin"
+          }
+        ]
+      },
+      {
+        "name": "Instruments",
+        "oral": [
+          {
+            "text": "Nombre de cordes d’une guitare classique",
+            "answer": "Six"
+          },
+          {
+            "text": "Instrument à touches noires et blanches et à cordes frappées",
+            "answer": "Piano"
+          },
+          {
+            "text": "Objet qui bat la mesure",
+            "answer": "Métronome"
+          },
+          {
+            "text": "Baguette qui frotte les cordes du violon",
+            "answer": "Archet"
+          },
+          {
+            "text": "Famille des tambours",
+            "answer": "Percussions"
+          },
+          {
+            "text": "Instrument à coulisse des cuivres",
+            "answer": "Trombone"
+          },
+          {
+            "text": "Deux disques métalliques à frapper",
+            "answer": "Cymbales"
+          },
+          {
+            "text": "Instrument à soufflet du bal musette",
+            "answer": "Accordéon"
+          },
+          {
+            "text": "Instrument triangulaire à cordes pincées",
+            "answer": "Harpe"
+          },
+          {
+            "text": "Nombre de cordes du violon classique",
+            "answer": "Quatre"
+          }
+        ]
+      },
+      {
+        "name": "Sur grand écran",
+        "oral": [
+          {
+            "text": "Objet qui ouvre une séance de tournage",
+            "answer": "Clap"
+          },
+          {
+            "text": "Salle où l’on projette des films",
+            "answer": "Cinéma"
+          },
+          {
+            "text": "Personne qui réalise un film",
+            "answer": "Réalisateur"
+          },
+          {
+            "text": "Courte publicité pour un film",
+            "answer": "Bande-annonce"
+          },
+          {
+            "text": "Texte qui apparaît en bas de l’écran",
+            "answer": "Sous-titres"
+          },
+          {
+            "text": "Doublage des scènes dangereuses",
+            "answer": "Cascade"
+          },
+          {
+            "text": "Liste des participants au film",
+            "answer": "Générique"
+          },
+          {
+            "text": "Film qui fait rire",
+            "answer": "Comédie"
+          }
+        ]
+      },
+      {
+        "name": "Jeux de société",
+        "oral": [
+          {
+            "text": "Pièce à protéger aux échecs",
+            "answer": "Roi"
+          },
+          {
+            "text": "Nombre de cases d’un échiquier",
+            "answer": "64"
+          },
+          {
+            "text": "Nombre de faces d’un dé classique",
+            "answer": "6"
+          },
+          {
+            "text": "Dernière carte au poker après le tournant",
+            "answer": "Rivière"
+          },
+          {
+            "text": "Nombre de joueurs dans un duel",
+            "answer": "2"
+          },
+          {
+            "text": "Jeu de mots à lettres et cases bonus",
+            "answer": "Scrabble"
+          },
+          {
+            "text": "Objet déplacé sur un plateau",
+            "answer": "Pion"
+          },
+          {
+            "text": "Couleur du cœur dans un jeu de cartes",
+            "answer": "Rouge"
+          }
+        ]
+      }
+    ]
+  }
+}

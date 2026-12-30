@@ -3,12 +3,15 @@ import {
   index,
   integer,
   bigint,
+  customType,
+  jsonb,
   pgTable,
   primaryKey,
   text,
   timestamp,
   uniqueIndex,
 } from "drizzle-orm/pg-core";
+import type { Bank, Game } from "@/lib/quiz/model";
 
 const createdAt = () => timestamp("createdAt", { withTimezone: true }).notNull().defaultNow();
 const updatedAt = () => timestamp("updatedAt", { withTimezone: true }).notNull().defaultNow();
@@ -228,3 +231,34 @@ export const eventUserRoles = pgTable(
     index("event_user_roles_role_idx").on(table.roleId),
   ],
 );
+
+// One revision covers both the content and the running show.
+export const quizShows = pgTable("quiz_shows", {
+  id: text("id").primaryKey(),
+  revision: integer("revision").notNull(),
+  undoHead: integer("undo_head"),
+  bank: jsonb("bank").$type<Bank>().notNull(),
+  game: jsonb("game").$type<Game>().notNull(),
+  updatedAt: updatedAt(),
+});
+
+export const quizActions = pgTable("quiz_actions", {
+  show: text("show").notNull().references(() => quizShows.id),
+  revision: integer("revision").notNull(),
+  previous: integer("previous"),
+  author: text("author").references(() => users.id, { onDelete: "set null" }),
+  label: text("label").notNull(),
+  before: jsonb("before").$type<Game>(),
+  previousBank: jsonb("previous_bank").$type<Bank>(),
+  createdAt: createdAt(),
+}, (table) => [primaryKey({ columns: [table.show, table.revision] })]);
+
+const bytea = customType<{ data: Buffer; driverData: Buffer }>({ dataType: () => "bytea" });
+
+export const quizMedia = pgTable("quiz_media", {
+  id: text("id").primaryKey(),
+  kind: text("kind").$type<"photo" | "audio">().notNull(),
+  bytes: bytea("bytes").notNull(),
+  size: integer("size").notNull(),
+  createdAt: createdAt(),
+});

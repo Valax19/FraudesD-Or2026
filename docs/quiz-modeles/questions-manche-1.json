@@ -1,0 +1,100 @@
+{
+  "version": 1,
+  "section": "questions-manche-1",
+  "players": [
+    {
+      "id": "p-1",
+      "questions": [
+        {
+          "text": "Quel objet claque au début d’une prise ?",
+          "answer": "Un clap",
+          "gorgée": [
+            "Un clap",
+            "Un micro"
+          ],
+          "shot": [
+            "Un clap",
+            "Un micro",
+            "Un trépied",
+            "Un projecteur"
+          ]
+        },
+        {
+          "text": "Comment appelle-t-on une brève apparition d’une personnalité dans un film ?",
+          "answer": "Un caméo",
+          "gorgée": [
+            "Un synopsis",
+            "Un caméo"
+          ],
+          "shot": [
+            "Un casting",
+            "Un fondu",
+            "Un caméo",
+            "Un synopsis"
+          ]
+        },
+        {
+          "text": "Quel spécialiste assemble les plans d’un film ?",
+          "answer": "Le monteur",
+          "gorgée": [
+            "Le monteur",
+            "Le cadreur"
+          ],
+          "shot": [
+            "Le cadreur",
+            "Le perchiste",
+            "Le costumier",
+            "Le monteur"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p-2",
+      "questions": [
+        {
+          "text": "Quelle planète surnomme-t-on la planète rouge ?",
+          "answer": "Mars",
+          "gorgée": [
+            "Vénus",
+            "Mars"
+          ],
+          "shot": [
+            "Saturne",
+            "Mercure",
+            "Mars",
+            "Vénus"
+          ]
+        },
+        {
+          "text": "Quel est le satellite naturel de la Terre ?",
+          "answer": "La Lune",
+          "gorgée": [
+            "La Lune",
+            "Le Soleil"
+          ],
+          "shot": [
+            "Le Soleil",
+            "Io",
+            "Titan",
+            "La Lune"
+          ]
+        },
+        {
+          "text": "Quelle étoile éclaire notre système planétaire ?",
+          "answer": "Le Soleil",
+          "gorgée": [
+            "Sirius",
+            "Le Soleil"
+          ],
+          "shot": [
+            "Sirius",
+            "Véga",
+            "Altaïr",
+            "Le Soleil"
+          ]
+        }
+      ]
+    }
+  ]
+}

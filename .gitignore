@@ -16,6 +16,11 @@
 # testing
 /coverage
 
+# Exports privés de la régie
+fraudes-banque-*.json
+fraudes-partie-*.json
+/quiz-backups/
+
 # next.js
 /.next/
 /out/

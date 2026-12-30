@@ -1,10 +1,23 @@
-﻿# Fraudes - Waiting Screens
+﻿# Fraudes d’Or — Waiting Screens et Questions pour une Fraude
 
 Full-screen experience that cycles through the Fraudes universes. Scenes share the sequence engine, countdown and audio player while keeping their visual components independent.
 
 ## Lancement local
 
 Préparer PostgreSQL et le premier compte en suivant la procédure Mission 02 ci-dessous, puis ouvrir [la page de connexion locale](http://localhost:3000/login).
+
+## Questions pour une Fraude · 31 décembre 2026
+
+Sur une installation existante, installer les dépendances avec `npm ci` et appliquer la migration additive avec `npm run db:migrate` sur la base de développement. Les permissions fournies par `npm run db:seed` sont réutilisées. Un compte administrateur déjà créé reste valable.
+
+1. Lancer `npm run dev` ou, pour une répétition sans les outils de développement, `npm run build` puis `npm run start -- -H 127.0.0.1`.
+2. Se connecter sur [le site local](http://localhost:3000/login), puis ouvrir la [régie](http://localhost:3000/quiz/regie). Le lien **Diffusion** ouvre [l’écran TV](http://localhost:3000/quiz) dans un autre onglet.
+3. Sur un bureau étendu, déplacer la diffusion sur la télévision, activer le son puis appuyer sur **F**. Laisser la régie sur l’ordinateur. Depuis la régie, rejouer le générique et lancer la manche 1.
+4. Accéder au [contenu](http://localhost:3000/quiz/contenu) pour remplacer les exemples, régler les barèmes et exporter les sauvegardes. Les six thèmes se préparent dans **4 à la suite** et les 13 sons dans **Habillage sonore**. La régie pilote les fondus et les révélations 3D individuelles de 16 secondes. Renseigner les indices facultatifs dans **Candidats → Cartes**, puis utiliser **Régie → Cartes → Révéler à l’antenne** pour la séquence avec supporters. La [démo des cartes](http://localhost:3000/quiz/cartes) reste indépendante du jeu.
+
+Le [guide du présentateur et de la maintenance](docs/questions-pour-une-fraude.md) décrit les règles, les touches, le format JSON, les médias, les tests et la procédure de reprise. Les exports contiennent des réponses privées. Les conserver hors de Git et de `public/`.
+
+La [reprise de la prochaine session](docs/QUIZ_NEXT_GOAL.md) résume la recette et les priorités avant le réveillon.
 
 ## Production
 
@@ -145,7 +158,7 @@ Les migrations versionnées dans `drizzle/` restent la source du schéma. Si `db
 
 1. Créer le fichier ignoré `.env.preview.local` avec les valeurs Preview du tableau. Utiliser un terminal sans variables d’un autre environnement déjà exportées. Installer les dépendances avec `npm ci`.
 2. Lancer `npm run db:migrate:preview`. Le port, l’hôte, le rôle et la référence sont contrôlés, puis le marqueur en base est vérifié avant que le migrateur Drizzle puisse écrire.
-3. Revenir au **SQL Editor** du projet Preview et exécuter le contenu de [supabase-preview-grants.sql](scripts/supabase-preview-grants.sql). Il accorde au rôle applicatif l’accès aux 14 tables et retire ces privilèges aux rôles de la Data API. Réexaminer ce SQL quand des tables sont ajoutées.
+3. Après la troisième migration, revenir au **SQL Editor** du projet Preview et exécuter le contenu de [supabase-preview-grants.sql](scripts/supabase-preview-grants.sql). Il accorde au rôle applicatif l’accès aux 17 tables, dont 3 pour le quiz, et retire ces privilèges aux rôles de la Data API. Réexaminer ce SQL quand des tables sont ajoutées.
 4. Exécuter `npm run db:seed:preview`, puis `npm run db:bootstrap-admin:preview` une seule fois dans un terminal interactif. Le bootstrap utilise `BETTER_AUTH_SECRET` et crée le compte directement en base, sans domaine Vercel ni session navigateur. Les migrations, les grants et l’initialisation des rôles peuvent être réappliqués. Le bootstrap s’arrête si un compte existe déjà.
 5. Exécuter `npm run db:verify:preview`. Cette vérification en lecture compare les migrations appliquées au journal, contrôle les rôles et le premier administrateur, puis teste la connexion applicative et les droits SQL. Vérifier également dans le dashboard que **Enable Data API** est désactivé.
 

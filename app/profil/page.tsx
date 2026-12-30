@@ -4,16 +4,19 @@ import { profiles } from "@/db/schema";
 import { db } from "@/lib/db";
 import { getUserRoleNames, requireUser, userHasPermission } from "@/lib/authorization";
 import { signOut } from "@/app/profil/actions";
+import { allowed } from "@/lib/quiz/access";
 
 export const dynamic = "force-dynamic";
 
 export default async function ProfilePage() {
   const session = await requireUser();
-  const [[profile], roleNames, canOpenAdmin] = await Promise.all([
+  const [[profile], roleNames, canOpenAdmin, canDirect, canWatch] = await Promise.all([
     db.select().from(profiles).where(eq(profiles.userId, session.user.id)).limit(1),
     getUserRoleNames(session.user.id),
     session.user.role === "admin" &&
       userHasPermission(session.user.id, "admin.test", undefined, Boolean(session.user.isPrimaryAdmin)),
+    allowed(session, true),
+    allowed(session, false),
   ]);
 
   return (
@@ -33,6 +36,16 @@ export default async function ProfilePage() {
           <div><dt className="text-xs uppercase tracking-wider text-white/45">Membre depuis</dt><dd className="mt-1">{new Intl.DateTimeFormat("fr-FR", { dateStyle: "long" }).format(session.user.createdAt)}</dd></div>
           <div><dt className="text-xs uppercase tracking-wider text-white/45">Profil</dt><dd className="mt-1">{profile?.bio || "Aucune information supplémentaire."}</dd></div>
         </dl>
+        {canWatch && <div className="mt-7 border-y border-[#D6AF3E]/30 py-6">
+          <p className="text-xs uppercase tracking-[0.24em] text-[#D6AF3E]">31 décembre 2026</p>
+          <h2 className="my-3 text-2xl font-semibold">Questions pour une Fraude</h2>
+          <nav className="flex flex-wrap gap-3 text-sm" aria-label="Questions pour une Fraude">
+            {canDirect && <Link href="/quiz/regie" className="rounded-lg bg-[#D6AF3E] px-4 py-2 font-semibold text-black">Régie</Link>}
+            <Link href="/quiz" className="rounded-lg border border-white/25 px-4 py-2">Écran de diffusion</Link>
+            {canDirect && <Link href="/quiz/contenu" className="rounded-lg border border-white/25 px-4 py-2">Contenu</Link>}
+            <Link href="/quiz/cartes" className="rounded-lg border border-white/25 px-4 py-2">Cartes Fraudes</Link>
+          </nav>
+        </div>}
         <div className="mt-8 flex flex-wrap gap-3">
           <form action={signOut}><button className="rounded-lg border border-white/20 px-4 py-2 text-sm hover:border-[#D6AF3E]">Se déconnecter</button></form>
           {canOpenAdmin && <Link href="/admin/test" className="rounded-lg bg-[#D6AF3E] px-4 py-2 text-sm font-medium text-black">Administration test</Link>}

@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "section": "cartes",
+  "players": [
+    {
+      "id": "p-1",
+      "cards": {
+        "classique": {
+          "general": 88,
+          "INT": 94,
+          "SAL": 82,
+          "MOT": 91,
+          "RIG": 85
+        },
+        "gaming": {
+          "general": 91,
+          "AIM": 96,
+          "HAB": 88,
+          "REF": 93,
+          "TAL": 87
+        },
+        "soiree": {
+          "general": 86,
+          "ALC": 76,
+          "DRA": 83,
+          "MUS": 96,
+          "CHA": 89
+        }
+      }
+    },
+    {
+      "id": "p-2",
+      "cards": {
+        "classique": {
+          "general": 88,
+          "INT": 94,
+          "SAL": 82,
+          "MOT": 91,
+          "RIG": 85
+        },
+        "gaming": {
+          "general": 91,
+          "AIM": 96,
+          "HAB": 88,
+          "REF": 93,
+          "TAL": 87
+        },
+        "soiree": {
+          "general": 86,
+          "ALC": 76,
+          "DRA": 83,
+          "MUS": 96,
+          "CHA": 89
+        }
+      }
+    }
+  ]
+}

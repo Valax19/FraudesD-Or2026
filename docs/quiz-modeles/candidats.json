@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "section": "candidats",
+  "players": [
+    {
+      "id": "p-1",
+      "name": "Nova",
+      "photo": null,
+      "portrait": 0,
+      "bio": "Projectionniste de minuit. Elle devine la fin des films avant le générique du début.",
+      "theme": "Dans les coulisses"
+    },
+    {
+      "id": "p-2",
+      "name": "Malo",
+      "photo": null,
+      "portrait": 1,
+      "bio": "Astronaute du dimanche. Son premier vol vers la Lune est prévu dès qu’il aura retrouvé ses clés.",
+      "theme": "Cap sur les étoiles"
+    }
+  ]
+}

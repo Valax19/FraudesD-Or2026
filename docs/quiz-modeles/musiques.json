@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "section": "musiques",
+  "songs": [
+    {
+      "title": "Extrait de répétition",
+      "artist": "Studio Démo",
+      "files": [
+        "01-batterie.wav",
+        "02-basse.wav",
+        "03-fond.wav",
+        "04-melodie.wav",
+        "05-voix.wav"
+      ],
+      "start": 0,
+      "length": 40
+    }
+  ]
+}

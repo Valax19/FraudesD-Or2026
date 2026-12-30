@@ -16,14 +16,16 @@ REVOKE ALL PRIVILEGES ON TABLE
   public."user", public.session, public.account, public.verification, public."rateLimit",
   public.profiles, public.roles, public.permissions,
   public.user_roles, public.role_permissions, public.user_permissions,
-  public.events, public.event_user_roles, public.event_user_permissions
+  public.events, public.event_user_roles, public.event_user_permissions,
+  public.quiz_shows, public.quiz_actions, public.quiz_media
 FROM PUBLIC, anon, authenticated, service_role;
 
 GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE
   public."user", public.session, public.account, public.verification, public."rateLimit",
   public.profiles, public.roles, public.permissions,
   public.user_roles, public.role_permissions, public.user_permissions,
-  public.events, public.event_user_roles, public.event_user_permissions
+  public.events, public.event_user_roles, public.event_user_permissions,
+  public.quiz_shows, public.quiz_actions, public.quiz_media
 TO fraudes_preview_app;
 
 COMMIT;

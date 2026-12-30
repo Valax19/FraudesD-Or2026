@@ -1,0 +1,57 @@
+.qp-edit { max-width:1370px; }
+.qp-edit > .qp-header-row { position:sticky; top:0; z-index:5; background:#08090bf7; padding:1.05rem 0; margin-top:-1rem; margin-bottom:1.05rem; border-bottom:1px solid #323131; }
+.qp-editor-body { display:grid; grid-template-columns:268px minmax(0,1fr); align-items:start; gap:1.6rem; }
+.qp-edit-sidebar { display:grid; gap:1.25rem; position:sticky; top:118px; }
+.qp-edit-sidebar nav { display:flex; flex-direction:column; gap:4px; }
+.qp-edit-sidebar nav button { display:flex; text-align:left; color:#c8c6c2; padding:.98rem .95rem; align-items:center; gap:.77rem; border-left:2px solid transparent; font-weight:580; }
+.qp-edit-sidebar nav button svg:last-child { margin-left:auto; width:15px; }
+.qp-edit-sidebar nav button:hover { background:#151514; }
+.qp-edit-sidebar nav button[aria-current] { border-color:var(--gold); color:var(--pale); background:#251f13; }
+.qp-summary { font-size:12px; color:#aaa9a4; line-height:1.9; padding:1.35rem 1rem; border-top:1px solid #2c2d30; }
+.qp-summary b { display:block; font-size:13px; font-weight:660; margin-bottom:.3rem; color:#ddd9cf; }
+.qp-edit-main { padding:clamp(1rem,2.1vw,2.2rem); }
+.qp-edit-main > h2 { font-size:1.44rem; margin-bottom:1.38rem; }
+.qp-edit-main .qp-stack { gap:1.34rem; }
+.qp-editor-body .qp-edit-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.9rem; }
+.qp-editor-body .qp-edit-grid.thirds { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.qp-end { align-self:end; }
+.qp-saved { color:#b7e1bc; display:flex; align-items:center; gap:.4rem; }
+.qp-console .qp-edit-notice { position:sticky; z-index:6; top:6rem; background:#3d211b; color:#ffc8b4; padding:1.1rem; display:flex; white-space:pre-line; justify-content:space-between; margin-bottom:1.2rem; border:1px solid #744437; border-radius:6px; }
+.qp-edit-notice button { text-decoration:underline; }
+.qp-portrait-form { display:flex; align-items:center; gap:1.7rem; }
+.qp-portrait-form .qp-portrait { width:clamp(90px,13vw,164px); border-radius:50%; border:1px solid var(--gold); }
+.qp-portrait-form .qp-stack { gap:.8rem; flex:1; }
+.qp-file-pick,.qp-files label { position:relative; overflow:hidden; }
+.qp-file-pick input,.qp-files input { position:absolute; inset:0; width:100%; height:100%; opacity:0; }
+.qp-file-pick:focus-within,.qp-files label:focus-within { outline:2px solid var(--gold); }
+.qp-tabs { padding-bottom:1.25rem; border-bottom:1px solid #333337; }
+.qp-theme-switch select { flex:1; }
+.qp-choice-block .qp-row { margin-bottom:.7rem; }
+.qp-choice-block small { color:#cbb887; font-size:12px; }
+.qp-oral-card,.qp-transfer { padding:1.12rem 1.26rem; background:#0b0c0e; border:1px solid #302f31; border-radius:6px; display:flex; gap:1rem; flex-direction:column; }
+.qp-transfer { align-items:flex-start; }
+.qp-transfer h3 { font-weight:620; font-size:1.08rem; }
+.qp-transfer p { color:#bebbb4; line-height:1.65; }
+.qp-oral-card .qp-control { min-height:32px; padding:.45rem; }
+.qp-oral-card strong { color:var(--pale); }
+.qp-files { display:grid; gap:.55rem; }
+.qp-files label { display:grid; align-items:center; grid-template-columns:1fr 1.5fr 24px; padding:.84rem 1rem; border:1px dashed #5e5438; border-radius:5px; background:#171615; gap:1rem; }
+.qp-files label:hover { border-color:var(--gold); }
+.qp-files label > span { font-size:13px; color:var(--pale); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.qp-files svg { color:var(--gold); }
+.qp-check-mix { background:#0b0c0e; border:1px solid #343433; padding:1.04rem; border-radius:6px; display:grid; gap:.95rem; }
+.qp-check-mix strong { display:flex; gap:.6rem; align-items:center; }
+.qp-check-mix strong svg { color:var(--gold); }
+.qp-check-mix .qp-row:last-child .qp-control { font-size:12px; flex-grow:1; padding:.46rem .58rem; }
+@media (max-width:950px) {
+  .qp-editor-body { grid-template-columns:minmax(0,1fr); gap:.8rem; }
+  .qp-edit-sidebar { position:static; }
+  .qp-edit-sidebar nav { flex-direction:row; flex-wrap:wrap; }
+  .qp-edit-sidebar nav button { padding:.64rem; }
+  .qp-summary,.qp-edit-sidebar nav button svg:last-child { display:none; }
+}
+@media (max-width:680px) {
+  .qp-edit > .qp-header-row { position:static; }
+  .qp-portrait-form { flex-wrap:wrap; }
+  .qp-editor-body .qp-edit-grid,.qp-editor-body .qp-edit-grid.thirds { grid-template-columns:minmax(0,1fr); }
+}

@@ -1,0 +1,25 @@
+.qp-cards.qp-film { display:block; padding:0; background:radial-gradient(ellipse at center,var(--mist),#060508 70%); }
+.qp-film canvas,.qp-flash,.qp-film-info { position:absolute; inset:0; width:100%; height:100%; }
+.qp-film > header { position:absolute; inset:4% 4.5% auto; color:white; text-shadow:0 2px 8px #000; z-index:2; }
+.qp-film .qp-plate,.qp-film .qp-seal { position:absolute; left:50%; top:50%; width:800px; height:1160px; transform-origin:0 0; opacity:0; }
+.qp-film .qp-seal { height:800px; color:var(--edge); }
+.qp-film .qp-clue { position:absolute; inset:0; display:flex; flex-direction:column; justify-content:center; align-items:center; gap:40px; text-align:center; text-shadow:0 5px 16px #000; opacity:0; }
+.qp-clue .qp-emblem { height:430px; filter:drop-shadow(0 0 42px #f7bc4247); }
+.qp-clue small { font-size:29px; font-weight:750; letter-spacing:.24em; text-transform:uppercase; }
+.qp-clue b { font:700 56px/1.12 var(--display); color:#fffcf0; max-width:94%; text-wrap:balance; overflow-wrap:anywhere; }
+.qp-clue i { font:normal 50px/1 var(--display); }
+.qp-clue .qp-flag { width:324px; height:243px; background-size:cover; background-position:center; outline:5px solid var(--edge); box-shadow:0 0 52px #fff3; }
+.qp-film .qp-reveal { width:100%; height:100%; filter:none; perspective:none; }
+.qp-film .qp-card-aura,.qp-film .qp-glint { display:none; }
+.qp-film .qp-reveal *,.qp-film .qp-stat-key > div { animation:none; }
+.qp-film-info { display:flex; justify-content:space-between; align-items:center; padding:0 5%; opacity:0; text-shadow:0 3px 8px #000; color:var(--edge); background:linear-gradient(90deg,#030307ce 26%,transparent 36% 64%,#030307ce 74%); }
+.qp-film-info aside { width:23cqw; text-align:center; }
+.qp-film-info h1 { font:650 3.4cqw/1.15 var(--display); margin:.35em 0; }
+.qp-film-info aside span { font-size:1.2cqw; }
+.qp-film-info .qp-stat-key { width:22cqw; margin-right:0; }
+.qp-film-info .qp-stat-key > div { font-size:1.28cqw; gap:.9em; border-color:#fff4; padding:.66em .25em; }
+.qp-film .qp-card-name b { display:block; white-space:nowrap; }
+.qp-film-info dd { color:white; margin:0; }
+.qp-flash { opacity:0; background:radial-gradient(ellipse,#fff 23%,var(--edge) 60%,transparent); pointer-events:none; }
+.qp-film[data-render="flat"] .qp-seal,.qp-film[data-render="flat"] .qp-plate { transform:scale(calc(76cqh / 1160px)) translate(-50%,-50%); }
+.qp-film[data-render="flat"] canvas { display:none; }
