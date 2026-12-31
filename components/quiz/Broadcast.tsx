@@ -106,7 +106,7 @@ export default function Broadcast() {
       {data.paused && <div className="qp-break"><p className="qp-cap">La suite dans un instant</p><h2>Entracte</h2></div>}
       </>}
       {data.card && <Film key={data.card.at} card={data.card} offset={offset}
-        face={data.players.find(p => p.id === data.card!.player)!}/>} 
+        face={data.card.face}/>}
       <AudioGate data={data} offset={offset} offline={offline}/>
       {offline && <div className="qp-disconnected" role="status">Reconnexion…</div>}
     </div>

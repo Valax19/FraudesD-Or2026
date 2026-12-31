@@ -156,7 +156,7 @@ export function PlayerForm({ bank, edit, notice, working }: EditorProps) {
     <div className="qp-row qp-spread">
       <label className="qp-field">Candidat
         <select value={index} onChange={e => { setIndex(Number(e.target.value)); setTab(0); }}>
-          {bank.players.map((v, i) => <option value={i} key={v.id}>{v.name || "Sans pseudo"}</option>)}
+          {bank.players.map((v, i) => <option value={i} key={v.id}>{(v.name || "Sans pseudo") + (v.role === "presenter" ? " · Présentateur" : "")}</option>)}
         </select>
       </label>
       <button className="qp-control qp-end" onClick={addPlayer} disabled={bank.players.length >= 16}><Plus/>Ajouter un candidat</button>
@@ -169,6 +169,14 @@ export function PlayerForm({ bank, edit, notice, working }: EditorProps) {
       <div className="qp-portrait-form">
         <Portrait face={p}/>
         <div className="qp-stack">
+          <label className="qp-field">Rôle dans l’émission
+            <select value={p.role ?? "candidate"} onChange={event => change(profile => {
+              profile.role = event.target.value === "presenter" ? "presenter" : "candidate";
+            })}>
+              <option value="candidate">Candidat</option>
+              <option value="presenter">Présentateur</option>
+            </select>
+          </label>
           <Field label="Pseudo" value={p.name} set={name => change(p => {p.name = name;})} max={22}/>
           <div className="qp-row">
             <label className="qp-file-pick"><Upload/>Charger un portrait

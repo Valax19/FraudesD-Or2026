@@ -62,7 +62,7 @@ export function IntroductionsPanel(props: PanelProps) {
 }
 
 function PickTheme({ game, bank, send }: PanelProps) {
-  const [player, setPlayer] = useState(bank.players[0].id);
+  const [player, setPlayer] = useState(bank.players.find(p => p.role !== "presenter")!.id);
   const [giver, setGiver] = useState("");
   const [index, setIndex] = useState<number | null>(null);
   const { used, done } = game.board;

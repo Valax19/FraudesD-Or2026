@@ -14,8 +14,12 @@ export function currentPrompt(game: Game): Prompt | null {
   return null;
 }
 
+export function candidates(bank: Bank) {
+  return bank.players.filter(player => player.role !== "presenter");
+}
+
 export function ranking(bank: Bank, game: Game) {
-  return bank.players.slice().sort((a, b) => game.scores[b.id] - game.scores[a.id]);
+  return candidates(bank).sort((a, b) => game.scores[b.id] - game.scores[a.id]);
 }
 
 export const opposite = (side: Side): Side => side === 0 ? 1 : 0;

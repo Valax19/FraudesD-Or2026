@@ -57,7 +57,7 @@ async function run() {
     const dir = process.env.QUIZ_PACK;
     const manifest = dir && JSON.parse(readFileSync(join(dir,"manifest.json"),"utf8"));
     for (const [i,key] of soundKeys.entries()) {
-      if (!dir && key === "card") continue;
+      if (dir ? !manifest[key] : key === "card") continue;
       const name = dir ? manifest[key] : key+".wav";
       const bytes = dir ? readFileSync(join(dir,name)) :
         Buffer.from(wave(Float32Array.from({ length: 96000 }, (_,n) => .18*Math.sin(n*(i+1)*.025))));
@@ -67,6 +67,7 @@ async function run() {
     }
     await send({type:"import",bank});
     await desk.goto("/quiz/contenu");
+    await desk.getByLabel("Rôle dans l’émission").selectOption("presenter");
     const button = (name:string) => desk.getByRole("button",{name,exact:true});
     await button("Cartes").click();
     await desk.getByLabel("Drapeau").selectOption("FR");
@@ -87,6 +88,8 @@ async function run() {
     await desk.getByText("Enregistré",{exact:true}).waitFor();
     assert.equal((await read()).data.bank.players[0].country,"FR");
     const saved=(await read()).data.bank.players[0];
+    assert.equal(saved.role,"presenter");
+    assert.equal((await read()).data.game.scores[saved.id],undefined);
     await server.stop();
     await server.start();
     assert.deepEqual((await read()).data.bank.players[0], saved);
@@ -102,6 +105,7 @@ async function run() {
     console.log("OK · import JPEG/PNG/WebP, remplacement, suppression, proportions et alpha après redémarrage");
     await send({type:"sound",key:"ambience"});
     await desk.goto("/quiz/regie");
+    assert.equal(await desk.getByRole("button",{name:"Corriger "+saved.name}).count(),0);
     await tv.goto("/quiz");
     await tv.locator(".qp-broadcast").waitFor();
     await tv.keyboard.press("Enter");
@@ -118,6 +122,7 @@ async function run() {
     };
     for(const i of [0,1,2]) {
       await open();
+      assert.equal(await desk.getByRole("combobox",{name:"Fraude"}).inputValue(),saved.id);
       await button(variants[i]).click();
       await button("Révéler à l’antenne").click();
       await movie.waitFor();

@@ -22,6 +22,7 @@ const option = text(65);
 const unique = (values: string[]) => new Set(values.map(v => v.toLocaleLowerCase("fr"))).size === values.length;
 export const question = z.strictObject({
   text: text(240),
+  visual: z.enum(["01", "02"]).optional(),
   answer: option,
   gorgée: z.tuple([option, option]),
   shot: z.tuple([option, option, option, option]),
@@ -51,6 +52,7 @@ export const player = z.strictObject({
   bio: text(300), theme: text(48),
   questions: z.tuple([question, question, question]),
   cards: cardsSchema.optional(),
+  role: z.enum(["candidate", "presenter"]).optional(),
   country: z.string().refine(code => countries.includes(code), "Code pays ISO à deux lettres majuscules.").optional(),
   region: text(40).optional(), club: text(40).optional(),
   regionLogo: id.optional(), clubLogo: id.optional(),
@@ -112,13 +114,13 @@ function liftProfiles(input: unknown) {
     names.add(item.name.toLowerCase());
   }
   return { ...input, players: legacy.data.map(p => player.parse({
-    id:p.id, name:p.name, photo:p.photo, portrait:p.portrait, bio:p.bio, theme:p.theme, questions:p.questions, cards:p.cards,
+    id:p.id, name:p.name, photo:p.photo, portrait:p.portrait, bio:p.bio, theme:p.theme, questions:p.questions, cards:p.cards, role:p.role,
     country:p.country, region:p.region, club:p.club, regionLogo:p.regionLogo, clubLogo:p.clubLogo,
   })), four: { mystery: 5, topics }, ...(overflow.length ? { archivedTopics: overflow } : {}) };
 }
 export const bankSchema = z.preprocess(liftProfiles, z.strictObject({
   version: z.literal(1),
-  players: z.array(player).min(2).max(16),
+  players: z.array(player).min(2).max(16).refine(players => players.filter(p => p.role !== "presenter").length >= 2, "Il faut au moins deux candidats."),
   themes: z.array(theme).length(31),
   songs: z.array(song).max(100),
   four: streakSet,

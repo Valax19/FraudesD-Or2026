@@ -39,7 +39,12 @@ void withMaintenanceDatabase(async ({ sql }, preview) => {
     const [access] = await appSql<{ limited: boolean; app_access: boolean; no_api_access: boolean }[]>`
       SELECT current_user = 'fraudes_preview_app'
                AND NOT has_schema_privilege(current_user, 'public', 'CREATE') AS limited,
-             bool_and(has_table_privilege(current_user, format('public.%I', table_name), privilege)) AS app_access,
+             bool_and(has_table_privilege(current_user, format('public.%I', table_name), privilege) =
+               CASE
+                 WHEN table_name = 'quiz_shows' THEN privilege IN ('SELECT', 'INSERT', 'UPDATE')
+                 WHEN table_name IN ('quiz_actions', 'quiz_media') THEN privilege IN ('SELECT', 'INSERT')
+                 ELSE true
+               END) AS app_access,
              bool_and(NOT has_table_privilege(api_role, format('public.%I', table_name), privilege)) AS no_api_access
       FROM jsonb_array_elements_text(${JSON.stringify(tableNames)}::jsonb) AS names(table_name)
       CROSS JOIN unnest(ARRAY['SELECT', 'INSERT', 'UPDATE', 'DELETE']) AS privileges(privilege)

@@ -38,6 +38,26 @@ test("banque complète, trois questions par personne et 31 paires uniques", () =
   assert.equal(commandSchema.safeParse({ type: "judge", correct: true, points: 999 }).success, false);
 });
 
+test("les drapeaux ne se dévoilent qu’avec leur question et ne donnent pas la réponse", () => {
+  const t = studio(2);
+  const bank = structuredClone(t.bank);
+  const [main, reserve] = bank.themes[0].questions;
+  assert.throws(() => bankSchema.parse({ ...bank, themes: bank.themes.map(theme =>
+    ({ ...theme, questions: [{ ...main, visual: "../secret" }, reserve] })) }));
+  main.visual = "01";
+  reserve.visual = "02";
+  t.send({ type: "save", bank });
+  t.send({ type: "assign", index: 0, player: "p-1", giver: null });
+  for (const visual of ["01", "02"]) {
+    if (visual === "02") t.send({ type: "swap" });
+    assert.equal(t.screen().question, null);
+    t.send({ type: "reveal" });
+    assert.equal(t.screen().question?.visual, visual);
+    assert.equal(t.screen().question?.answer, null);
+    assert.match(readFileSync(`public/quiz/indice-${visual}.svg`, "utf8"), /<svg/);
+  }
+});
+
 test("présentations, réponses cachées puis révélées, trois modes, protection du double score", () => {
   const t = studio(1);
   t.send({ type: "present", player: "p-1" });
@@ -537,4 +557,44 @@ test("les passes reviennent en file et le dernier verdict clôt le passage", () 
   assert.deepEqual(t.game.streak.pending,[]);
   assert.equal(t.game.streak.clock.started,null);
   assert.equal(t.game.streak.results["p-1"],1);
+});
+
+test("le présentateur garde ses cartes hors scores et hors sélection après export et import", () => {
+  const t = studio(1);
+  const bank = mergeSection(t.bank,sections.parse(JSON.parse(readFileSync("docs/quiz-modeles/cartes.json","utf8"))));
+  const owner = bank.players[0];
+  Object.assign(owner,{role:"presenter",country:"FR",region:"Bretagne",club:"Club de test"});
+  t.send({type:"save",bank});
+  assert.equal(t.game.scores[owner.id],undefined);
+  assert.equal(t.game.board.used[owner.id],undefined);
+  assert.ok(!t.screen().players.some(p=>p.id === owner.id));
+  const expectRejected = (command: Exclude<Command,{type:"undo"}>) => assert.throws(()=>t.send(command),RuleError);
+  expectRejected({type:"present",player:owner.id});
+  expectRejected({type:"score",player:owner.id,delta:1,final:false});
+  t.send({type:"round",round:2});
+  t.send({type:"scene",scene:"play"});
+  expectRejected({type:"assign",player:owner.id,giver:null,index:0});
+  expectRejected({type:"assign",player:"p-2",giver:owner.id,index:0});
+  t.send({type:"round",round:3});
+  t.send({type:"scene",scene:"play"});
+  expectRejected({type:"respond",player:owner.id});
+  t.send({type:"round",round:4});
+  t.send({type:"scene",scene:"play"});
+  expectRejected({type:"streakPlayer",player:owner.id});
+  t.send({type:"round",round:5});
+  t.send({type:"scene",scene:"play"});
+  expectRejected({type:"pair",pair:[owner.id,"p-2"]});
+  for (const variant of [0,1,2] as const) {
+    t.send({type:"card",player:owner.id,variant});
+    assert.equal(t.screen().card?.face.id,owner.id);
+    assert.equal(t.screen().card?.country,"FR");
+    assert.equal(t.screen().card?.club,"Club de test");
+    t.send({type:"returnCard"});
+  }
+  const snapshot = JSON.parse(JSON.stringify({format:"fraudes-quiz-v1",bank:t.bank,game:t.game,savedAt:t.now}));
+  t.send({type:"import",bank:JSON.parse(JSON.stringify(t.bank))});
+  assert.deepEqual(t.bank.players[0],owner);
+  t.send({type:"restore",snapshot});
+  assert.deepEqual(t.game.revealed[owner.id],[0,1,2]);
+  assert.equal(t.game.scores[owner.id],undefined);
 });

@@ -1,4 +1,4 @@
-import { currentPrompt, questionAt } from "./helpers";
+import { candidates, currentPrompt, questionAt } from "./helpers";
 import { cardKeys } from "./model";
 import { audioPlan } from "./sound";
 import type { Bank, Game, Player } from "./model";
@@ -12,6 +12,7 @@ function visibleQuestion(bank: Bank, game: Game) {
   const { mode, result } = prompt;
   return {
     text: q.text,
+    ...(q.visual && { visual: q.visual }),
     mode,
     value: mode === null ? null : bank.rules.modes[mode],
     options: !prompt.choices ? [] : mode === 0 ? q.gorgée : mode === 1 ? q.shot : [],
@@ -35,8 +36,9 @@ export function displayData(bank: Bank, game: Game) {
   const used = Object.values(s.used);
   return {
     scene, round, paused, take: game.take,
-    players: bank.players.map(({ id, name, photo, portrait }) => ({ id, name, photo, portrait, score: game.scores[id] })),
-    card: card && stats ? { ...card, stats, country: owner?.country, region: owner?.region, club: owner?.club,
+    players: candidates(bank).map(({ id, name, photo, portrait }) => ({ id, name, photo, portrait, score: game.scores[id] })),
+    card: card && stats && owner ? { ...card, stats,
+      face: { id: owner.id, name: owner.name, photo: owner.photo, portrait: owner.portrait }, country: owner?.country, region: owner?.region, club: owner?.club,
       regionLogo: owner?.regionLogo, clubLogo: owner?.clubLogo } : null,
     audio: audioPlan(bank, game),
     question: live ? visibleQuestion(bank, game) : null,

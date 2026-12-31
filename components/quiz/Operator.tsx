@@ -32,14 +32,14 @@ export function Shell({ operator, editor = false, children }: { operator: Operat
   </main>;
 }
 
-export function PlayerSelect({ bank, value, onChange, label, none, disabled, exclude }: {
+export function PlayerSelect({ bank, value, onChange, label, none, disabled, exclude, includePresenters }: {
   bank: Bank; value: string; onChange: (id: string) => void; label: string;
-  none?: string; disabled?: boolean; exclude?: string;
+  none?: string; disabled?: boolean; exclude?: string; includePresenters?: boolean;
 }) {
   return <label className="qp-field">{label}
     <select value={value} onChange={e => onChange(e.target.value)} disabled={disabled}>
       {none && <option value="">{none}</option>}
-      {bank.players.map(person => <option value={person.id} key={person.id} disabled={person.id === exclude}>{person.name}</option>)}
+      {bank.players.filter(p => includePresenters || p.role !== "presenter").map(person => <option value={person.id} key={person.id} disabled={person.id === exclude}>{person.name}</option>)}
     </select>
   </label>;
 }
@@ -48,7 +48,7 @@ export function People({ bank, selected, choose, info, disabled }: {
   bank: Bank; selected?: string | null; choose: (id: string) => void;
   info?: (id: string) => string; disabled?: (id: string) => boolean;
 }) {
-  return <div className="qp-people">{bank.players.map(p =>
+  return <div className="qp-people">{bank.players.filter(p => p.role !== "presenter").map(p =>
     <button className="qp-control" key={p.id} data-selected={selected === p.id}
       disabled={disabled?.(p.id)} onClick={() => choose(p.id)}><Portrait face={p}/>
       <span>{p.name}{info && <small>{info(p.id)}</small>}</span>

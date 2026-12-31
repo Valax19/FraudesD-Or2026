@@ -81,7 +81,9 @@ function QuizCard({ data }: Props) {
         {question && question.mode !== null ? <><b>{modes[question.mode]}</b><span>{scoreText(question.value ?? 0)}</span></> : <span>✦</span>}
       </div>
     </header>
-    {question ? <div className="qp-question-body" key={question.text}>
+    {question ? <div className="qp-question-body" key={question.visual ?? question.text}>
+      {question.visual && <span role="img" aria-label="Drapeau à identifier"
+        style={{ width:"16cqw", height:"12cqw", background:`url(/quiz/indice-${question.visual}.svg) center / contain no-repeat` }}/>}
       <h1 data-long={question.text.length > 140}>{question.text}</h1>
       {question.options.length > 0 && <div className="qp-answers">
         {question.options.map((answer, i) => <div key={answer} style={delay(i * .15)}

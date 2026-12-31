@@ -21,7 +21,7 @@ export async function GET(request: Request, ctx: { params: Promise<{ id: string 
       const { bed, effect, accent, countdown } = screen.audio;
       const onAir = [bed, effect, accent, countdown].some(clip => clip?.id === id);
       const logo = screen.card?.regionLogo === id || screen.card?.clubLogo === id;
-      if (!logo && !onAir && !screen.players.some(p => p.photo === id) && !(Array.isArray(tracks) && tracks.includes(id))) {
+      if (!logo && screen.card?.face.photo !== id && !onAir && !screen.players.some(p => p.photo === id) && !(Array.isArray(tracks) && tracks.includes(id))) {
         return fail("Média indisponible.", 404);
       }
     }

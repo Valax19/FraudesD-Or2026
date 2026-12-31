@@ -87,7 +87,7 @@ export function RevealDesk({ bank, game, send }: PanelProps) {
     {(open || active) && <section className="qp-slab qp-addon qp-reveal-desk">
       <div className="qp-stack">
         <h2>{active ? "Carte à l’antenne" : "Aperçu privé"}</h2>
-        <PlayerSelect bank={bank} label="Fraude" value={who.id} disabled={!!active} onChange={setId}/>
+        <PlayerSelect bank={bank} includePresenters label="Fraude" value={who.id} disabled={!!active} onChange={setId}/>
         <div className="qp-row">{variants.map((title,i) =>
           <button key={title} className="qp-control" data-selected={i === index} disabled={!!active}
             onClick={() => setVariant(i as Mode)}>{title}{game.revealed[who.id]?.includes(i as Mode) ? " ✓" : ""}</button>)}</div>

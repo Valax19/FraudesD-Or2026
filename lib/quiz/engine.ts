@@ -1,4 +1,4 @@
-import { currentPrompt, keyFor, opposite, questionAt, signed } from "./helpers";
+import { candidates, currentPrompt, keyFor, opposite, questionAt, signed } from "./helpers";
 import { film } from "./film";
 import { audioPlan, automate, cueSound } from "./sound";
 import { initialMix, isBed, soundLane, soundLabels, variants, gameSchema, jokers, layers, modes, rounds, type Bank, type Clock, type Command, type Game, type Prompt, type Side } from "./model";
@@ -27,9 +27,9 @@ export function newGame(bank: Bank): Game {
   return {
     mix: initialMix(), revealed: {}, card: null,
     scene: "intro", take: 0, round: 1, paused: false, resumeClock: false,
-    scores: Object.fromEntries(bank.players.map(p => [p.id, 0])),
+    scores: Object.fromEntries(candidates(bank).map(p => [p.id, 0])),
     introductions: { player: null, slot: null, prompt: prompt(), done: [] },
-    board: { used: Object.fromEntries(bank.players.map(p => [p.id, [0, 0, 0]])), done: [], turn: null },
+    board: { used: Object.fromEntries(candidates(bank).map(p => [p.id, [0, 0, 0]])), done: [], turn: null },
     music: { ...freshSong(null), done: [] },
     streak: { ...freshStreak(null), results: {}, used: {} },
     duel: freshDuel(null),
@@ -40,12 +40,12 @@ export function newGame(bank: Bank): Game {
 export function checkGame(bank: Bank, g: Game) {
   check(gameSchema.safeParse(g).success, "Format de partie invalide ou limite de score dépassée.");
   const { introductions: a, board: b, music: m, streak: s, duel: d } = g;
-  const ids = new Set(bank.players.map(p => p.id));
+  const ids = new Set(candidates(bank).map(p => p.id));
   const refs = [a.player, b.turn?.player, b.turn?.giver, m.player, m.titleBy, m.artistBy, s.player,
-    ...Object.keys(s.results), ...Object.keys(s.used), ...Object.keys(g.revealed), g.card?.player, ...Object.keys(g.scores), ...Object.keys(b.used), ...(d.pair ?? []),
+    ...Object.keys(s.results), ...Object.keys(s.used), ...Object.keys(g.scores), ...Object.keys(b.used), ...(d.pair ?? []),
     a.prompt.result?.recipient, b.turn?.prompt.result?.recipient, b.turn?.first?.recipient, m.last?.recipient,
     ...a.done.map(k => k.split(":")[0]), ...m.attempts.map(k => k.split(":")[0])];
-  check(refs.every(id => id == null || ids.has(id)) && bank.players.every(p => g.scores[p.id] !== undefined && b.used[p.id]),
+  check(refs.every(id => id == null || ids.has(id)) && candidates(bank).every(p => g.scores[p.id] !== undefined && b.used[p.id]),
     "Un candidat de la partie est absent de la banque.");
   check(!d.pair || d.pair[0] !== d.pair[1], "Choisir deux finalistes distincts.");
   check(m.done.every(i => bank.songs[i]?.tracks) && (m.song === null || bank.songs[m.song]?.tracks), "Morceau absent ou pistes manquantes.");
@@ -77,7 +77,7 @@ export function checkGame(bank: Bank, g: Game) {
 function updateBank(before: Bank, next: Bank, g: Game) {
   const { music: m, streak: s, duel: d, board: b, introductions: a } = g;
   const fresh = newGame(next);
-  const missing = before.players.filter(p => !next.players.some(n => p.id === n.id));
+  const missing = candidates(before).filter(p => !candidates(next).some(n => p.id === n.id));
   for (const { id } of missing) {
     check(!g.scores[id] && !b.used[id].some(Boolean) && !(id in s.results), "Candidat déjà en jeu. Utiliser une nouvelle partie.");
     delete g.scores[id];
@@ -170,7 +170,7 @@ export function play(bank: Bank, current: Game, command: Exclude<Command, { type
     return { label, game, bank: content };
   };
   const requirePlayer = (id: string) => {
-    const p = bank.players.find(v => v.id === id);
+    const p = candidates(bank).find(v => v.id === id);
     check(p, "Candidat inconnu.");
     return p;
   };
@@ -182,7 +182,7 @@ export function play(bank: Bank, current: Game, command: Exclude<Command, { type
   const requireRound = (round: Game["round"]) => check(g.round === round, "Cette commande appartient à une autre manche.");
   const turn = b.turn;
   const p = currentPrompt(g);
-  if ("player" in c) requirePlayer(c.player);
+  if ("player" in c && c.type !== "card") requirePlayer(c.player);
 
   if (expired) {
     const label = stopExpired(g, bank, now);
@@ -214,14 +214,16 @@ export function play(bank: Bank, current: Game, command: Exclude<Command, { type
       }
       return result(soundLabels[key] + (c.stop ? " · arrêt" : " · lecture"));
     }
-    case "card":
-      check(requirePlayer(c.player).cards, "Préparer les cartes dans Contenu.");
+    case "card": {
+      const owner = bank.players.find(person => person.id === c.player);
+      check(owner?.cards, "Préparer les cartes dans Contenu.");
       check(!g.card || (g.card.player === c.player && g.card.variant === c.variant), "Revenir au plateau avant de changer de carte.");
       check(!activeClock || activeClock.started === null, "Suspendre le chronomètre ou la lecture avant la révélation.");
       g.card = { player: c.player, variant: c.variant, at: Math.max(now, (g.card?.at ?? 0) + 1) };
       const seen = g.revealed[c.player] ??= [];
       if (!seen.includes(c.variant)) seen.push(c.variant);
-      return result("Carte " + variants[c.variant] + " · " + requirePlayer(c.player).name);
+      return result("Carte " + variants[c.variant] + " · " + owner.name);
+    }
     case "skipCard":
       check(g.card);
       g.card.skippedAt ??= Math.min(now, g.card.at + film.duration * 1000);
